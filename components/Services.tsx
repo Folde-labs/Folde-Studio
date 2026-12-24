@@ -26,7 +26,7 @@ const services = [
     title: 'Motion & Animation',
     capabilities: ['Brand Films', 'Micro-interactions', 'Scroll Animation', 'Motion Graphics', 'Video Production'],
     img: '/projects/services/columns-poster.jpg',
-    film: '/projects/services/columns.mp4',
+    film: '/projects/services/columns-light.mp4',
   },
   {
     num: '05',

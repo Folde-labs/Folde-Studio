@@ -24,12 +24,20 @@ export default function FlowVideo({ src, poster, width, height, label, compact =
     // A first attempt can be refused while the file loads or the tab is hidden, so try again.
     const retry = () => { if (visible && video.paused) sync() }
     observer.observe(video)
+    // Start downloading about a screen and a half early, so it is ready to play on arrival.
+    const loader = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      video.preload = 'auto'
+      loader.disconnect()
+    }, { rootMargin: '150% 0px' })
+    loader.observe(video)
     video.addEventListener('canplay', retry)
     document.addEventListener('visibilitychange', retry)
     window.addEventListener('pointerdown', retry)
     window.addEventListener('scrollend', retry)
     return () => {
       observer.disconnect()
+      loader.disconnect()
       video.removeEventListener('canplay', retry)
       document.removeEventListener('visibilitychange', retry)
       window.removeEventListener('pointerdown', retry)
