@@ -7,13 +7,13 @@ const services = [
     num: '01',
     title: 'Brand Identity',
     capabilities: ['Logo & Visual Identity', 'Brand Guidelines', 'Typography Systems', 'Color Strategy', 'Brand Voice & Messaging'],
-    img: '/projects/services/brand-v2.jpg',
+    img: '/projects/services/brand-board.jpg',
   },
   {
     num: '02',
     title: 'Web Design',
     capabilities: ['Responsive Design', 'Clean UI Layout', 'Fast Loading Speed', 'Conversion Focused Design', 'Cross-Browser Compatibility'],
-    img: '/projects/services/web.jpg',
+    img: '/projects/services/web-tirra.jpg',
   },
   {
     num: '03',
@@ -25,8 +25,8 @@ const services = [
     num: '04',
     title: 'Motion & Animation',
     capabilities: ['Brand Films', 'Micro-interactions', 'Scroll Animation', 'Motion Graphics', 'Video Production'],
-    img: '/projects/services/motion-poster.jpg',
-    film: '/projects/services/motion.mp4',
+    img: '/projects/services/columns-poster.jpg',
+    film: '/projects/services/columns.mp4',
   },
   {
     num: '05',

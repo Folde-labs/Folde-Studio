@@ -557,13 +557,20 @@ nav.scrolled {
   overflow: hidden;
   transition: opacity 0.45s var(--ease);
 }
-.work-card-img, .work-card-film {
+.work-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.6s var(--ease);
 }
+/* Slow push-in with a line of type, after the opening of the Ovrae reel. Drawn large and scaled down, so it stays sharp. */
+.work-card-push { position: absolute; left: -9%; top: -9%; width: 118%; height: 118%; max-width: none; object-position: 50% 72%; transform: scale(.8475); animation: work-push 9s cubic-bezier(.45,0,.55,1) infinite; }
+.work-card-line { position: absolute; inset: 11% 0 auto; text-align: center; font: italic 500 clamp(21px, 2.3vw, 38px)/1.1 var(--font-fraunces), serif; letter-spacing: -.01em; color: #f6efe0; animation: work-line 9s ease-in-out infinite; }
+@keyframes work-push { 0%, 100% { transform: scale(.8475); } 50%, 62% { transform: scale(1); } }
+@keyframes work-line { 0%, 7%, 88%, 100% { opacity: 0; } 20%, 74% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .work-card-push, .work-card-line { animation: none; } }
+@media (max-width: 768px) { .work-card-line { font-size: 23px; } }
 .work-info-overlay {
   position: relative;
   background: var(--bg);
@@ -795,7 +802,7 @@ nav.scrolled {
 }
 .svc-row-caps { list-style: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; min-width: 0; }
 .svc-row-caps li { font-size: 17px; color: var(--gray); }
-.svc-row-img { height: clamp(280px, 54vh, 640px); overflow: hidden; background: #efefec; }
+.svc-row-img { justify-self: end; max-width: 100%; aspect-ratio: 50 / 31; height: clamp(280px, 54vh, 640px); overflow: hidden; background: #efefec; }
 .svc-row-img :is(img, video, .flow-video) { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Not enough height to keep every title in view: stack edge to edge instead. */
 @media (max-height: 820px) { .svc-list { --step: 0px !important; } }
@@ -2963,7 +2970,7 @@ footer {
   .svc-row-title { font-size: 21px; }
   .svc-row-caps { gap: 7px; }
   .svc-row-caps li { font-size: 15px; }
-  .svc-row-img { height: 27svh; }
+  .svc-row-img { width: 100%; height: auto; }
 
   /* ── Clients ── */
   #clients { padding: 40px 24px; }

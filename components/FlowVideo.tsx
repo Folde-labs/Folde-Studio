@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type Props = { src: string; poster: string; width: number; height: number; label: string; compact?: boolean; className?: string }
+type Props = { src: string; poster: string; width: number; height: number; label: string; compact?: boolean }
 
 /** Silent looping screen recording: plays while on screen, with a pause button. */
-export default function FlowVideo({ src, poster, width, height, label, compact = false, className }: Props) {
+export default function FlowVideo({ src, poster, width, height, label, compact = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
   const pausedByUser = useRef(false)
   const [playing, setPlaying] = useState(false)
@@ -14,12 +14,27 @@ export default function FlowVideo({ src, poster, width, height, label, compact =
     const video = ref.current
     if (!video) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) pausedByUser.current = true
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !pausedByUser.current) video.play().catch(() => {})
+    video.muted = true // some browsers only autoplay when this is set directly
+    let visible = false
+    const sync = () => {
+      if (visible && !pausedByUser.current) video.play().catch(() => {})
       else video.pause()
-    }, { threshold: 0.25 })
+    }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }, { threshold: 0.15 })
+    // A first attempt can be refused while the file loads or the tab is hidden, so try again.
+    const retry = () => { if (visible && video.paused) sync() }
     observer.observe(video)
-    return () => observer.disconnect()
+    video.addEventListener('canplay', retry)
+    document.addEventListener('visibilitychange', retry)
+    window.addEventListener('pointerdown', retry)
+    window.addEventListener('scrollend', retry)
+    return () => {
+      observer.disconnect()
+      video.removeEventListener('canplay', retry)
+      document.removeEventListener('visibilitychange', retry)
+      window.removeEventListener('pointerdown', retry)
+      window.removeEventListener('scrollend', retry)
+    }
   }, [])
 
   const toggle = () => {
@@ -29,9 +44,6 @@ export default function FlowVideo({ src, poster, width, height, label, compact =
     if (video.paused) video.play().catch(() => {})
     else video.pause()
   }
-
-  // A passed class means a quiet thumbnail: no button, and it stays still for people who ask for less motion.
-  if (className) return <video ref={ref} className={className} muted loop playsInline preload="none" poster={poster} width={width} height={height} aria-label={label}><source src={src} type="video/mp4" /></video>
 
   return (
     <div className="flow-video">

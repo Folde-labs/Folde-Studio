@@ -5,7 +5,7 @@ import { useState, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import FlowVideo from '@/components/FlowVideo'
+import { fraunces } from '@/lib/caseFonts'
 import ItonaMark from '@/components/ItonaMark'
 
 type Project = {
@@ -19,7 +19,8 @@ type Project = {
   tags: string[]
   bg: string
   image: string
-  film?: string
+  /** Shown over a slow push-in on the image, like the opening of the brand's reel. */
+  line?: string
   logoSvg: React.ReactNode
   cardSvg: React.ReactNode
 }
@@ -35,8 +36,8 @@ const projects: Project[] = [
     desc: 'Rebuilt a period care brand to be seen, not hidden. One flowing illustration, a loud palette and a pad range you can read by colour, carried from the box to the billboard.',
     tags: ['Brand Identity', 'Packaging Design', 'Campaign'],
     bg: 'wk1',
-    image: '/projects/ovrae/card-motion-poster.jpg',
-    film: '/projects/ovrae/card-motion.mp4',
+    image: '/projects/ovrae/card-podiums.jpg',
+    line: 'Five flows. One soft rule.',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <circle cx="13" cy="13" r="11" stroke="currentColor" strokeWidth="2" />
@@ -187,18 +188,17 @@ function WorkItem({ p }: { p: Project }) {
       onMouseLeave={handleMouseLeave}
       onMouseMove={handleMouseMove}
     >
-      <div className={`work-card-bg ${p.bg}`}>
-        {p.film
-          ? <FlowVideo className="work-card-film" src={p.film} poster={p.image} width={1200} height={1200} label={p.client} />
-          : <Image
-              src={p.image}
-              alt={p.client}
-              className="work-card-img"
-              width={1440}
-              height={1440}
-              quality={90}
-              sizes={p.id === 'itona' ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
-            />}
+      <div className={`work-card-bg ${p.bg}${p.line ? ` ${fraunces.variable}` : ''}`}>
+        <Image
+          src={p.image}
+          alt={p.client}
+          className={`work-card-img${p.line ? ' work-card-push' : ''}`}
+          width={p.line ? 2000 : 1440}
+          height={p.line ? 2500 : 1440}
+          quality={90}
+          sizes={p.id === 'itona' ? '100vw' : '(max-width: 768px) 100vw, 60vw'}
+        />
+        {p.line && <span className="work-card-line" aria-hidden="true">{p.line}</span>}
       </div>
 
       <div className="work-info-overlay">
