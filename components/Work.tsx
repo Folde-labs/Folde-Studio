@@ -87,7 +87,7 @@ const projects: Project[] = [
     desc: 'Built on the founder’s own logo to give a much-loved Nigerian tigernut drink a full brand world, and a website that takes orders on WhatsApp.',
     tags: ['Brand System', 'Web Design', 'Motion'],
     bg: 'wk6',
-    image: '/projects/aya-vibe/card-coconut-v2.jpg',
+    image: '/projects/aya-vibe/card-coconut-v3.jpg',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <path d="M13 3c6 0 10 4 9.5 10S18 23 12 23 3 18.500 3.500 12.500 7 3 13 3Z" stroke="currentColor" strokeWidth="2" />

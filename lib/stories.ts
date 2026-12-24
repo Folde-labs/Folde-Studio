@@ -41,7 +41,7 @@ const film = (src: string, width: number, height: number, alt: string, caption?:
 export const stories: Record<string, Story> = {
   ovrae: {
     theme: { font: 'fraunces' },
-    hero: img('ovrae/shoot-floor-v2', 2912, 1638, 'A woman in an olive O-print blazer lying on a deep red studio floor, heels raised'),
+    hero: img('ovrae/shoot-floor-v3', 2688, 1512, 'A woman in an olive O-print blazer lying on a deep red studio floor, heels raised'),
     heroFocus: '33% 50%',
     headline: 'Care, out loud',
     blocks: [

@@ -17,7 +17,7 @@ export default function Process() {
       </div>
 
       <div className="reel-stage">
-        <AmbientVideo className="reel-stage-video" src="/folde-reel-2026-preview.mp4" />
+        {!open && <AmbientVideo className="reel-stage-video" src="/folde-reel-2026-v2-preview.mp4" />}
         <div className="reel-stage-scrim" aria-hidden="true" />
 
         <button className="reel-play-center" onClick={() => setOpen(true)} aria-label="Play showreel">
@@ -40,7 +40,7 @@ export default function Process() {
           </button>
           <video
             className="reel-lightbox-video"
-            src="/folde-reel-2026.mp4"
+            src="/folde-reel-2026-v2.mp4"
             controls
             autoPlay
             playsInline
