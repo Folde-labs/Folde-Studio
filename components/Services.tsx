@@ -7,7 +7,7 @@ const services = [
     num: '01',
     title: 'Brand Identity',
     capabilities: ['Logo & Visual Identity', 'Brand Guidelines', 'Typography Systems', 'Color Strategy', 'Brand Voice & Messaging'],
-    img: '/projects/services/brand.jpg',
+    img: '/projects/services/brand-v2.jpg',
   },
   {
     num: '02',
@@ -25,8 +25,8 @@ const services = [
     num: '04',
     title: 'Motion & Animation',
     capabilities: ['Brand Films', 'Micro-interactions', 'Scroll Animation', 'Motion Graphics', 'Video Production'],
-    img: '/projects/ovrae/o-print-poster.jpg',
-    film: '/projects/ovrae/o-print.mp4',
+    img: '/projects/services/motion-poster.jpg',
+    film: '/projects/services/motion.mp4',
   },
   {
     num: '05',
@@ -38,7 +38,7 @@ const services = [
     num: '06',
     title: 'eCommerce Design',
     capabilities: ['Shopify Design', 'Product UX', 'Checkout Optimisation', 'Conversion Strategy', 'Performance Design'],
-    img: '/projects/services/shop.jpg',
+    img: '/projects/services/shop-v2.jpg',
   },
 ]
 
@@ -68,7 +68,7 @@ export default function Services() {
             </ul>
             <div className="svc-row-img">
               {s.film
-                ? <FlowVideo compact src={s.film} poster={s.img} width={1728} height={2160} label="Ovrae O print in motion" />
+                ? <FlowVideo compact src={s.film} poster={s.img} width={1600} height={1000} label="Itona columns rising and falling" />
                 : <Image src={s.img} alt="" width={1600} height={1000} quality={90} sizes="(max-width: 768px) 100vw, 62vw" />}
             </div>
           </div>

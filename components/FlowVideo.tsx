@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type Props = { src: string; poster: string; width: number; height: number; label: string; compact?: boolean }
+type Props = { src: string; poster: string; width: number; height: number; label: string; compact?: boolean; className?: string }
 
 /** Silent looping screen recording: plays while on screen, with a pause button. */
-export default function FlowVideo({ src, poster, width, height, label, compact = false }: Props) {
+export default function FlowVideo({ src, poster, width, height, label, compact = false, className }: Props) {
   const ref = useRef<HTMLVideoElement>(null)
   const pausedByUser = useRef(false)
   const [playing, setPlaying] = useState(false)
@@ -29,6 +29,9 @@ export default function FlowVideo({ src, poster, width, height, label, compact =
     if (video.paused) video.play().catch(() => {})
     else video.pause()
   }
+
+  // A passed class means a quiet thumbnail: no button, and it stays still for people who ask for less motion.
+  if (className) return <video ref={ref} className={className} muted loop playsInline preload="none" poster={poster} width={width} height={height} aria-label={label}><source src={src} type="video/mp4" /></video>
 
   return (
     <div className="flow-video">

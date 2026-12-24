@@ -5,6 +5,7 @@ import { useState, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import FlowVideo from '@/components/FlowVideo'
 import ItonaMark from '@/components/ItonaMark'
 
 type Project = {
@@ -17,7 +18,8 @@ type Project = {
   desc: string
   tags: string[]
   bg: string
-  image?: string
+  image: string
+  film?: string
   logoSvg: React.ReactNode
   cardSvg: React.ReactNode
 }
@@ -33,7 +35,8 @@ const projects: Project[] = [
     desc: 'Rebuilt a period care brand to be seen, not hidden. One flowing illustration, a loud palette and a pad range you can read by colour, carried from the box to the billboard.',
     tags: ['Brand Identity', 'Packaging Design', 'Campaign'],
     bg: 'wk1',
-    image: '/projects/ovrae/card.jpg',
+    image: '/projects/ovrae/card-motion-poster.jpg',
+    film: '/projects/ovrae/card-motion.mp4',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <circle cx="13" cy="13" r="11" stroke="currentColor" strokeWidth="2" />
@@ -59,6 +62,7 @@ const projects: Project[] = [
     desc: `Rebuilt a crypto banking product from viral infamy to earned trust — new name, new identity, new design system across iOS, Android, and web. Transaction steps reduced by 30%. Zero funding raised.`,
     tags: ['Fintech', 'Product Design', 'Rebrand'],
     bg: 'wk2',
+    image: '/projects/tirra/card.jpg',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <polygon points="13,2 24,22 2,22" stroke="currentColor" strokeWidth="2" fill="none" strokeLinejoin="round" />
@@ -73,8 +77,27 @@ const projects: Project[] = [
     ),
   },
   {
-    id: 'canann',
+    id: 'aya-vibe',
     num: '03',
+    client: 'AYA VIBES',
+    type: 'Brand System & Website',
+    stat: '3',
+    statLabel: 'FLAVOURS, ONE GOLD THREAD',
+    desc: 'Built on the founder’s own logo to give a much-loved Nigerian tigernut drink a full brand world, and a website that takes orders on WhatsApp.',
+    tags: ['Brand System', 'Web Design', 'Motion'],
+    bg: 'wk6',
+    image: '/projects/aya-vibe/card-coconut-v2.jpg',
+    logoSvg: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M13 3c6 0 10 4 9.5 10S18 23 12 23 3 18.500 3.500 12.500 7 3 13 3Z" stroke="currentColor" strokeWidth="2" />
+        <path d="M8 9c3 1.500 7 1.500 10 0M7 14c4 1.500 8 1.500 12 0M9 19c2.500 1 5.500 1 8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    ),
+    cardSvg: null,
+  },
+  {
+    id: 'canann',
+    num: '04',
     client: 'CANANN',
     type: 'Technology Partnership, Web & Campaign Design',
     stat: '27',
@@ -82,6 +105,7 @@ const projects: Project[] = [
     desc: 'We are Canann’s technology partner. We built and look after their website, and design the banners, journals and campaigns the team takes into classrooms.',
     tags: ['Tech Partner', 'Web Design', 'Campaign'],
     bg: 'wk3',
+    image: '/projects/canann/card.jpg',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <rect x="4" y="6" width="18" height="3" rx="1.5" fill="currentColor" />
@@ -99,7 +123,7 @@ const projects: Project[] = [
   },
   {
     id: 'itona',
-    num: '04',
+    num: '05',
     client: 'ITONA',
     type: 'Brand & Product Design',
     stat: '',
@@ -107,28 +131,9 @@ const projects: Project[] = [
     desc: 'A brand and product for founders making decisions with AI. Every answer shows what it stands on, what is missing and how strong the evidence is.',
     tags: ['Brand Identity', 'Product Design', 'AI'],
     bg: 'wk5',
-    image: '/projects/itona/card.jpg',
+    image: '/projects/itona/guidelines-poster.jpg',
     logoSvg: <ItonaMark size={26} />,
     cardSvg: <ItonaMark size={96} />,
-  },
-  {
-    id: 'aya-vibe',
-    num: '05',
-    client: 'AYA VIBES',
-    type: 'Brand System & Website',
-    stat: '3',
-    statLabel: 'FLAVOURS, ONE GOLD THREAD',
-    desc: 'Built on the founder’s own logo to give a much-loved Nigerian tigernut drink a full brand world, and a website that takes orders on WhatsApp.',
-    tags: ['Brand System', 'Web Design', 'Motion'],
-    bg: 'wk6',
-    image: '/projects/aya-vibe/card-coconut.jpg',
-    logoSvg: (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-        <path d="M13 3c6 0 10 4 9.5 10S18 23 12 23 3 18.500 3.500 12.500 7 3 13 3Z" stroke="currentColor" strokeWidth="2" />
-        <path d="M8 9c3 1.500 7 1.500 10 0M7 14c4 1.500 8 1.500 12 0M9 19c2.500 1 5.500 1 8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-    cardSvg: null,
   },
 ]
 
@@ -183,14 +188,17 @@ function WorkItem({ p }: { p: Project }) {
       onMouseMove={handleMouseMove}
     >
       <div className={`work-card-bg ${p.bg}`}>
-        <Image
-          src={p.image ?? `/work${p.bg.replace('wk', '')}.${p.bg === 'wk1' || p.bg === 'wk4' ? 'png' : 'avif'}`}
-          alt={p.client}
-          className="work-card-img"
-          width={1400}
-          height={1000}
-          sizes="(max-width: 768px) 100vw, 50vw"
-        />
+        {p.film
+          ? <FlowVideo className="work-card-film" src={p.film} poster={p.image} width={1200} height={1200} label={p.client} />
+          : <Image
+              src={p.image}
+              alt={p.client}
+              className="work-card-img"
+              width={1440}
+              height={1440}
+              quality={90}
+              sizes={p.id === 'itona' ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
+            />}
       </div>
 
       <div className="work-info-overlay">
