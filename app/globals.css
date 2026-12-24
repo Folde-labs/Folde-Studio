@@ -900,22 +900,34 @@ nav.scrolled {
   padding: 0;
   font: inherit;
 }
-.reel-lightbox {
+.reel-play-center[hidden] { display: none; }
+.reel-player { position: absolute; inset: 0; }
+.reel-player.is-open {
   position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.92);
+  background: rgba(0,0,0,0.94);
   z-index: 9998;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 72px 24px 24px;
 }
-.reel-lightbox-video {
-  width: 100%;
-  max-width: 1100px;
-  max-height: 80vh;
+.reel-player.is-open .reel-stage-video {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1444 / 1080;
+  object-fit: contain;
   border-radius: 8px;
   background: #000;
+}
+.reel-loading {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
 }
 .reel-lightbox-close {
   position: absolute;
