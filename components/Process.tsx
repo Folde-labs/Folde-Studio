@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import AmbientVideo from '@/components/AmbientVideo'
 
 export default function Process() {
   const [open, setOpen] = useState(false)
@@ -16,14 +17,7 @@ export default function Process() {
       </div>
 
       <div className="reel-stage">
-        <video
-          className="reel-stage-video"
-          src="/folde-reel-preview.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
+        <AmbientVideo className="reel-stage-video" src="/folde-reel-preview.mp4" />
         <div className="reel-stage-scrim" aria-hidden="true" />
 
         <button className="reel-play-center" onClick={() => setOpen(true)} aria-label="Play showreel">

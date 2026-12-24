@@ -1,5 +1,6 @@
 import { Spark, Stars } from '@/components/Icons'
 import Image from 'next/image'
+import AmbientVideo from '@/components/AmbientVideo'
 
 export default function Why() {
   return (
@@ -23,7 +24,7 @@ export default function Why() {
 
       <div className="why-cards">
         <div className="why-card-video reveal">
-          <Image src="/folde loader img.gif" alt="" className="why-video-bg" width={1200} height={800} sizes="(max-width: 768px) 100vw, 50vw" unoptimized />
+          <AmbientVideo className="why-video-bg" src="/loader-panel.mp4" />
           <button className="why-play-btn" aria-label="Play reel">
             <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
               <path d="M8 5v14l11-7z" />

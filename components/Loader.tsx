@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 
 export default function Loader() {
   const [progress, setProgress] = useState(0)
@@ -54,12 +53,19 @@ export default function Loader() {
       </div>
 
       <div className="loader-panel-wrap">
-        <Image
-          src="/folde loader img.gif"
-          alt=""
-          fill
-          unoptimized
+        <video
+          ref={(video) => {
+            if (!video) return
+            video.muted = true // some browsers only autoplay when this is set directly
+            video.play().catch(() => {})
+          }}
           className="loader-panel-img"
+          src="/loader-panel.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
         />
       </div>
 
