@@ -1,10 +1,11 @@
+import { Chevron, Spark } from '@/components/Icons'
 export default function Cta() {
   return (
     <section id="cta">
       <div className="cta-card reveal">
         <div className="cta-card-row1">
           <div className="cta-card-eyebrow">
-            <span className="cta-card-star">✦</span>
+            <span className="cta-card-star"><Spark /></span>
             <span>Contact</span>
           </div>
           <p className="cta-card-desc">
@@ -18,9 +19,7 @@ export default function Cta() {
         <div className="cta-card-contacts">
           <a href="/contact" className="cta-contact-item cta-contact-btn">
             Let&apos;s Talk
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Chevron size={12} />
           </a>
           <a href="mailto:hello@folde.work" className="cta-contact-item">
             hello@folde.work

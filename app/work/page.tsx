@@ -20,7 +20,7 @@ export default function WorkPage() {
           <span className="work-page-kicker">Our Work</span>
           <h1 className="work-page-title">Every project,<br />built to last.</h1>
           <p className="work-page-sub">
-            Four clients. Four briefs. One standard. Click any project to read the full case study.
+            Five projects. Five briefs. One standard. Click any project to read the full case study.
           </p>
         </section>
         <WorkGrid />

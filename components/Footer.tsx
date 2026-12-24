@@ -1,7 +1,10 @@
+import { Chevron } from '@/components/Icons'
+import Link from 'next/link'
+
 const companyLinks: { label: string; href: string }[] = [
   { label: 'Our Work',  href: '/work' },
-  { label: 'About Us',  href: '#why' },
-  { label: 'Process',   href: '#process' },
+  { label: 'About Us',  href: '/#why' },
+  { label: 'Process',   href: '/#process' },
   { label: 'Careers',   href: 'mailto:careers@folde.work' },
   { label: 'Media Assets', href: '/press' },
 ]
@@ -20,7 +23,7 @@ export default function Footer() {
     <footer>
       <div className="footer-top">
         <div className="footer-brand">
-          <a href="#" className="footer-logo">Folde Studio</a>
+          <Link href="/" className="footer-logo">Folde Studio</Link>
           <p className="footer-tagline">
             A full-service design studio crafting brands, digital products, and experiences that
             move culture forward.
@@ -71,7 +74,7 @@ export default function Footer() {
           <div className="footer-col-title">Services</div>
           <ul className="footer-links">
             {serviceLinks.map((l) => (
-              <li key={l.label}><a href="#services">{l.label}</a></li>
+              <li key={l.label}><Link href="/#services">{l.label}</Link></li>
             ))}
           </ul>
         </div>
@@ -84,9 +87,7 @@ export default function Footer() {
           </p>
           <a className="footer-contact-email" href="mailto:hello@folde.work">
             hello@folde.work
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Chevron size={13} />
           </a>
           <dl className="footer-contact-meta">
             <div>
@@ -100,9 +101,7 @@ export default function Footer() {
           </dl>
           <a className="footer-contact-cta" href="/contact">
             Start a project
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Chevron size={13} />
           </a>
         </div>
       </div>

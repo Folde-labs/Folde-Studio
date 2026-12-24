@@ -1,10 +1,5 @@
+import { Chevron, Spark } from '@/components/Icons'
 import Image from 'next/image'
-
-const DiagArrow = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-    <path d="M4 14L14 4M14 4H8M14 4v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
 
 const posts = [
   {
@@ -31,7 +26,7 @@ export default function Blog() {
       <div className="blog-top">
         <div className="blog-top-left reveal">
           <div className="blog-eyebrow">
-            <span className="blog-star">✦</span>
+            <span className="blog-star"><Spark /></span>
             <span>Blogs</span>
           </div>
           <h2 className="blog-headline">
@@ -47,9 +42,7 @@ export default function Blog() {
           {/* <a href="#blog" className="blog-see-btn">
             See All Posts
             <span className="blog-see-circle">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Chevron size={16} />
             </span>
           </a> */}
         </div>
@@ -71,7 +64,7 @@ export default function Blog() {
             <div className="blog-duo-body">
               <div className="blog-duo-title-row">
                 <h3 className="blog-duo-title">{post.title}</h3>
-                <span className="blog-duo-arrow"><DiagArrow /></span>
+                <span className="blog-duo-arrow"><Chevron size={18} /></span>
               </div>
               <p className="blog-duo-excerpt">{post.excerpt}</p>
             </div>

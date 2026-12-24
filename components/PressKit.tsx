@@ -1,5 +1,6 @@
 'use client'
 
+import { Chevron } from '@/components/Icons'
 import { useState } from 'react'
 import Image from 'next/image'
 
@@ -8,7 +9,7 @@ const BOILERPLATE_SHORT =
 
 const BOILERPLATE_LONG = `Folde Studio is a full-service design studio building brands, products, and digital experiences for founders and organisations across Africa and beyond.
 
-The studio's work spans brand identity and packaging, fintech product design, and digital platforms for social-impact organisations — including a quiet-luxury organic feminine care label, a crypto banking product rebuilt from viral infamy to earned trust, and a proof-first platform for a grassroots Nigerian foundation.
+The studio's work spans brand identity and packaging, fintech product design, and digital platforms for social-impact organisations — including a period care brand made to be seen, not hidden, a crypto banking product rebuilt from viral infamy to earned trust, and a proof-first platform for a grassroots Nigerian foundation.
 
 Folde works in tight, senior-only teams: strategy, identity, and interface handled by the same people from first conversation to launch.`
 
@@ -30,18 +31,16 @@ const logos = [
 
 const facts = [
   { k: 'Founded', v: '2024' },
-  { k: 'Based in', v: 'Lagos, Nigeria' },
   { k: 'Discipline', v: 'Brand, Product & Web Design' },
-  { k: 'Projects shipped', v: '04 selected, 20+ total' },
+  { k: 'Projects shipped', v: '05 selected, 20+ total' },
   { k: 'Team', v: 'Senior-only, no hand-offs' },
   { k: 'Enquiries', v: 'hello@folde.work' },
 ]
 
 const imagery = [
-  { src: '/work1.png', label: 'Ovrae — Brand Identity & Packaging' },
+  { src: '/projects/ovrae/hero.jpg', label: 'Ovrae — Brand Identity, Packaging & Campaign' },
   { src: '/work2.avif', label: 'Tirra — Fintech Rebrand' },
   { src: '/work3.avif', label: 'Canann — Nonprofit Platform' },
-  { src: '/work4.png', label: 'GTWA — Website Design' },
 ]
 
 function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
@@ -223,9 +222,7 @@ export default function PressKit() {
           rel="noopener noreferrer"
         >
           Get Inter on Google Fonts
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Chevron size={12} />
         </a>
       </section>
 
@@ -282,9 +279,7 @@ export default function PressKit() {
         </p>
         <a className="press-btn press-btn--light" href="mailto:hello@folde.work?subject=Press%20enquiry">
           hello@folde.work
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Chevron size={13} />
         </a>
       </section>
     </main>

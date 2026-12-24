@@ -1,3 +1,17 @@
+export type ProjectMedia = {
+  src: string
+  width: number
+  height: number
+  alt: string
+  /** Set for .mp4 files: the still shown before the video plays. */
+  poster?: string
+  /** Website recordings: play silently on a loop while on screen. */
+  flow?: boolean
+  caption?: string
+  /** Show the whole image on this colour instead of cropping it to fill. */
+  backdrop?: string
+}
+
 export type ProjectData = {
   num: string
   client: string
@@ -23,64 +37,40 @@ export type ProjectData = {
   heroSvg: React.ReactNode
   gallerySvgs: [React.ReactNode, React.ReactNode, React.ReactNode]
   videoCaption: string
-  gallery: string[]
   heroImage?: string
-  sectionImages?: [string, string, string]
+  artifactUrl?: string
+  liveUrl?: string
 }
 
 export const projects: Record<string, ProjectData> = {
   ovrae: {
     num: '01',
     client: 'OVRAE',
-    type: 'Brand Identity & Packaging Design',
+    type: 'Brand Identity, Packaging & Campaign',
     year: '2026',
-    tagline: `A brand built around dignity — quiet luxury feminine care, designed for women who were tired of hiding.`,
-    heroStat: '100%',
-    heroStatLabel: 'Organic Materials',
-    heroStatContext: `Every product touchpoint — carry tin, individually wrapped pad, wipe, and subscription box — specced to a full-stack organic standard with no compromises across the supply chain.`,
-    overview: `Ovrae launched into a feminine care category where every competitor — from Rael and Cora to local entrants — had converged on the same claims: organic cotton, sustainable packaging, give-back models. No brand was speaking to African women in their own cultural and physical context, and none had built a full-stack organic system that felt like it belonged on a skincare shelf. The brief was rooted in lived experience — PCOS, endometriosis, pain dismissed as normal — and the insight was sharp: the product wasn't the gap. Dignity was.`,
-    challengeLabel: 'The Challenge',
-    challenge: `Feminine care is one of the most culturally loaded product categories in the world, and in African markets it carries additional weight: the products themselves are often hidden — tucked inside food wrappers, avoided in public. Competitive analysis showed a converging market with no meaningful visual differentiation and no brand speaking directly to the physical and cultural experience of African women. The brief wasn't just packaging. It was to build a brand that treated the cycle as something to understand rather than hide — and to do it without borrowing the clinical language that had defined the category for decades.`,
-    approachLabel: 'The Approach',
-    approach: `We began with founder workshops and a competitive audit mapping every brand in the space — Rael, Cora, August, and local entrants — against visual language, ingredient transparency, cultural specificity, and tone of voice. The white space was clear: quiet, dignified, full-stack organic, culturally honest. We defined Ovrae's inner world as "your body, decoded" and built the North Star — honest ingredients, carried without embarrassment — as the filter for every decision that followed. The visual system moved deliberately away from clinical blue-and-white pharmacy codes and toward the language of quiet luxury skincare. Soft sage, dusty blush, and kraft tones replace medical colour-coding. Matte aluminium and kraft paper replace plastic shine. The lowercase "ovrae." mark became the signature of that shift — a brand that treats its name the way it treats its products: without unnecessary force.`,
-    execution: `The final system covers 4 core touchpoints — period pad carry bag, panty liner wallet, wet wipe pouch, and spare pad sleeve. The 100% organic material stack runs from formula to packaging: no synthetics, no greenwashing. A carry-first design means the primary packaging is the bag itself — a minimal, reusable tote with a tonal label, not a box you throw away. Shipped as a complete feminine hygiene carry system designed to be the first in its category to look as good as it works.`,
-    outcomeText: `The result is the first brand in its category to be designed carry-first, not product-first. The visual system is ready to scale — from DTC to retail, from Lagos to London — because it was built on principles, not aesthetics. Ovrae now has the assets, tone, and system to move from a founding product range into a broader wellness brand as the category grows. The 100% organic material stack, the quiet luxury positioning, and the carry-first innovation make it genuinely first in category — not as a claim, but as a design decision that shows in every touchpoint.`,
-    callout: {
-      eyebrow: 'Deliverables',
-      heading: 'A Full Brand & Carry System',
-      items: [
-        'Brand identity: lowercase wordmark, typographic system, and colour architecture (soft sage, dusty blush, kraft)',
-        'Brand North Star and inner-world strategy framework',
-        'Full product packaging system: carry tin, individually wrapped pad, subscription box, and wipe',
-        'Matte aluminium and kraft paper material direction across all touchpoints',
-        'Competitive positioning framework and cultural insight report',
-        'Digital brand presence and tone-of-voice guidelines',
-        'WhatsApp community brand expression system',
-      ],
-    },
+    tagline: `Soft on you. Loud about it. A period care brand made to be seen, not hidden in a black nylon bag.`,
+    heroStat: '5',
+    heroStatLabel: 'Flow levels, one system',
+    heroStatContext: `Liners, regular, super, overnight and extra long, each with its own colourway.`,
+    overview: `Ovrae is a period care brand preparing to launch with organic cotton pads, a carry tin and a pain relief patch. Its first direction was soft, sage and quiet. It looked like every other wellness brand, and it whispered about the very thing Ovrae wants women to stop whispering about. We rebuilt the identity around a bolder idea: care, out loud.`,
+    challengeLabel: 'You shouldn’t have to manage',
+    challenge: `Period products are bought quickly and wrapped in black nylon. The founder’s notebook was full of what that feels like: the itch, the glue that gives up, the stain check, asking a stranger for a pad. The brand had to say those things plainly, with humour and warmth, and still feel like something you would leave out on the shelf.`,
+    approachLabel: 'One drawing holds the brand',
+    approach: `Everything grows from a single flowing illustration: a woman’s profile, a heart, a drop and petals in one continuous line. The wordmark always sits in the open heart at its centre. Dark olive leads, burgundy follows and orange is the loud accent, with pale pink, periwinkle and cream in support. Fraunces gives the brand its voice, and Archivo keeps the details clear.`,
+    execution: `Each pad box gives every side a job. The front is a block of colour with the product name set large, plus a row of dots for absorbency. One side carries the manifesto, one carries the illustration, and the back holds the information. We extended the system to The Hold, a crescent-shaped patch designed to feel like a hug, then to a campaign, out-of-home concepts, a launch carousel, motion and a social feed.`,
+    outcomeText: `Ovrae now has one system that runs from the shelf to the street: a range you can read by colour, a voice that sounds like a friend, and a campaign ready for the launch shoot.`,
+    callout: { eyebrow: '', heading: '', items: [] },
     metrics: [
-      { value: '100%', label: 'Organic Stack',    desc: 'Every material across tin, wrapper, wipe, and box specced to full-stack organic standards' },
-      { value: '4',    label: 'Product Touchpoints', desc: 'Unified carry system: individually wrapped pad, carry tin, wipe, and subscription box' },
-      { value: '1st',  label: 'In Category',      desc: 'First brand in the African feminine care market to pair full-stack organic transparency with a quiet luxury visual identity' },
+      { value: '5', label: 'Flow levels', desc: 'Liners, regular, super, overnight and extra long, told apart by colour and a row of dots' },
+      { value: '4', label: 'Sides, four jobs', desc: 'Name, manifesto, illustration and information, one to each side of the box' },
+      { value: '60', label: 'Social posts', desc: 'Designed for before and after launch, written from the founder’s own notes' },
     ],
-    quote: {
-      text: `We needed a brand that tells the truth about what touches her body — something she's proud to carry in the open, not hide inside a wrapper.`,
-      author: 'Founder, Ovrae',
-    },
-    tags: ['Brand Identity', 'Packaging Design', 'Femtech', 'Wellness', 'African Market'],
+    quote: { text: '', author: '' },
+    tags: ['Brand Identity', 'Packaging Design', 'Campaign', 'Motion', 'Period Care'],
     next: 'tirra',
     bgClass: 'wk1',
-    videoCaption: 'Brand identity and carry system — full packaging walkthrough, 2026',
-    gallery: [
-      '/ovrae-2.png',
-      '/ovrae-3.png',
-      '/ovrae-4.png',
-      '/ovrae-cover.png',
-      '/ovrae-5.png',
-      '/ovrae-6.png',
-      '/ovrae-moodboard.png',
-      '/ovrae-illustrations.png',
-    ],
+    videoCaption: '',
+    heroImage: '/projects/ovrae/hero.jpg',
     heroSvg: (
       <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
         <circle cx="130" cy="130" r="120" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
@@ -142,23 +132,23 @@ export const projects: Record<string, ProjectData> = {
     type: 'Fintech Rebrand & Product Design',
     year: '2025',
     tagline: `Rebuilt from viral infamy to earned trust — a complete rebrand that turned perception damage into a product people would move money through.`,
-    heroStat: '6×',
-    heroStatLabel: 'User Growth',
-    heroStatContext: `From 100 users under Azawire to a 600+ person waitlist under Tirra — delivered 100% end-to-end across iOS, Android, and web in 8 months, before raising a single round of funding.`,
+    heroStat: '600+',
+    heroStatLabel: 'Waitlist Signups',
+    heroStatContext: `More than 600 people joined Tirra’s relaunch waitlist.`,
     overview: `Tirra — formerly Azawire — launched into one of the hardest positions a fintech product can occupy: the internet had already passed judgement. "Azawire" had gone viral in Nigerian fintech circles for all the wrong reasons, and the name had become synonymous with scam. But the problem wasn't the UI — it was perception. Public sentiment analysis and user review audits made it clear the real audience was people who had lost trust in crypto products entirely, and needed proof, not promises, before they'd tap a single button. The brief was to rebuild from the ground up.`,
     challengeLabel: 'The Challenge',
     challenge: `A rebrand in fintech is not just a visual exercise — it is a trust rebuild. Before the redesign, Azawire had 100 users, a 30% activation rate, and 10% retention: a product technically live but emotionally rejected. The redesign had to do two things simultaneously — create a new identity credible enough to erase the old association, and redesign the product experience so that first-time users could understand and complete a transaction without dropping off. Three surfaces — iOS, Android, and a web landing page — had to ship as one coherent system, under one new name, at the same time.`,
     approachLabel: 'The Approach',
     approach: `We defined Tirra's inner world as "clarity over features" — a product that earns every tap instead of overwhelming users with a feature-heavy dashboard. The North Star was deceptively simple: show the live exchange rate. The most honest signal was also the most trust-building one, and it became the filter for every screen, every flow, and every word. The visual world reframes Tirra from a scam-adjacent app to a credible financial product — a distinct, ownable design system with tokens, components, and interaction patterns that replaced the scattered, feature-led hierarchy of Azawire. Every screen, from onboarding to the send flow, reads like a guided journey rather than a dashboard of options, with visible status transparency and confirmation feedback at every step.`,
-    execution: `Applied across iOS, Android, and the web landing page simultaneously, this system makes Tirra feel like one cohesive voice instead of three disconnected surfaces. The core transaction flow was cut from 9 steps down to 3. Onboarding was rebuilt around the user's trust journey rather than the product's feature list. The rebrand was delivered end-to-end — name, token, and component system shipped together across all 3 surfaces in 8 months, before raising a single round of funding.`,
-    outcomeText: `The result is the first cohesive identity Tirra has ever had — connecting every screen in the product under one system instead of nine fragmented steps. Users could finally explain what the product was for, something they couldn't do before the redesign. Before the redesign, Azawire had just 100 users, a 30% activation rate, and 10% retention — a product technically live but emotionally rejected. After the rebrand, Tirra grew to a 600+ person waitlist, with 250+ active pilot users and over 1,000 beta transactions processed. The product secured key infrastructure partnerships with Sudo, SafeHaven MFB, Bridge by Stripe, and cNGN — all before raising a single round of funding. More than a rebrand, Tirra became proof that clarity — not capital — is what earns trust back first.`,
+    execution: `Applied across iOS, Android, and the web landing page simultaneously, this system makes Tirra feel like one cohesive voice instead of three disconnected surfaces. The core transaction flow was simplified, reducing steps by 30%. Onboarding was rebuilt around the user's trust journey rather than the product's feature list. The rebrand was delivered end-to-end — name, token, and component system shipped together across all 3 surfaces in 8 months, before raising a single round of funding.`,
+    outcomeText: `The result is the first cohesive identity Tirra has ever had — connecting every screen in the product under one coherent system. Users could finally explain what the product was for, something they couldn't do before the redesign. Before the redesign, Azawire had just 100 users, a 30% activation rate, and 10% retention — a product technically live but emotionally rejected. After the rebrand, Tirra grew to a 600+ person waitlist, with 250+ active pilot users and over 1,000 beta transactions processed. The product secured key infrastructure partnerships with Sudo, SafeHaven MFB, Bridge by Stripe, and cNGN — all before raising a single round of funding. More than a rebrand, Tirra became proof that clarity — not capital — is what earns trust back first.`,
     callout: {
       eyebrow: 'Deliverables',
       heading: 'End-to-End Rebrand Across 3 Surfaces',
       items: [
         'Full rebrand: new name (Tirra), wordmark, and ownable visual token system',
         'Product design system: tokens, components, and interaction patterns',
-        'Core transaction flow redesign: 9 steps → 3',
+        'Core transaction flow redesign: 30% fewer steps',
         'Trust-first onboarding rebuilt around the user\'s skepticism journey',
         'iOS, Android, and web landing page redesigned in parallel',
         'Visible status transparency: confirmation and feedback at every step',
@@ -166,8 +156,8 @@ export const projects: Record<string, ProjectData> = {
       ],
     },
     metrics: [
-      { value: '6×',    label: 'User Growth',         desc: 'From 100 Azawire users to a 600+ person Tirra waitlist' },
-      { value: '9→3',   label: 'Transaction Steps',   desc: 'Core send flow cut from 9 steps to 3 — the single biggest activation win' },
+      { value: '600+',  label: 'Waitlist Signups',    desc: 'People who joined the Tirra relaunch waitlist' },
+      { value: '30%',   label: 'Fewer Steps',   desc: 'Taken out of the core transaction flow' },
       { value: '1,000+', label: 'Beta Transactions',  desc: 'Processed by 250+ active pilot users before a single funding round' },
     ],
     quote: {
@@ -178,9 +168,8 @@ export const projects: Record<string, ProjectData> = {
     next: 'canann',
     bgClass: 'wk2',
     videoCaption: 'Product walkthrough — trust-first rebrand across iOS, Android, and web, 2025',
-    gallery: [],
-    heroImage: '/tirra-hero.jpg',
-    sectionImages: ['/tirra-app-dark-1.jpg', '/tirra-app-dark-2.jpg', '/tirra-lifestyle.jpg'],
+    heroImage: '/tirra-lifestyle.jpg',
+    liveUrl: 'https://tirra-six.vercel.app',
     heroSvg: (
       <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
         <polygon points="130,10 250,230 10,230" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" fill="none" />
@@ -224,19 +213,19 @@ export const projects: Record<string, ProjectData> = {
   canann: {
     num: '03',
     client: 'CANANN',
-    type: 'Nonprofit Digital Identity & Web Design',
+    type: 'Technology Partnership, Web & Campaign Design',
     year: '2026',
-    tagline: `A digital platform that turns grassroots impact into something donors can see, believe, and act on — proof-first, not guilt-first.`,
-    heroStat: '1,200+',
-    heroStatLabel: 'Learners Trained',
-    heroStatContext: `Canann's reach across four active programmes — Tech in School, Pad a Girl, GroundUp Skills, and Green Workforce — with every number traceable to a real device, a real classroom, a real life.`,
-    overview: `Canann Impact Foundation launched into a digital space crowded with generic NGO sites — stock photos, guilt-driven donation appeals, and programmes that felt distant from the people they claimed to serve. But Canann's real strength was proof: 1,200+ learners trained, 48+ volunteers on the ground, real devices in real classrooms across grassroots Nigeria. The brief was to build a digital identity that felt as warm, urgent, and unmistakably human as the communities the foundation serves — and to make every ₦1,000 donation feel traceable, tangible, and worth giving.`,
+    tagline: `Folde Studio is Canann’s technology partner: we built and look after their website, and design what the team carries into every classroom.`,
+    heroStat: `1,800+`,
+    heroStatLabel: `Students Trained`,
+    heroStatContext: `Secondary school students trained across four public schools in Cross River State, with two Tech Clubs that keep them learning afterwards.`,
+    overview: `Folde Studio is Canann’s technology partner. We built and look after their website, and we design what the team carries into every classroom. Canann Impact Foundation brings devices, offline tech journals and practical AI lessons into public secondary schools in Cross River State, then keeps students learning through Tech Clubs. It launched into a space crowded with generic NGO sites, but it had something stronger than stock photos: 1,800+ students trained, four schools visited and 27 volunteers. The brief was to build a home for that work that feels as warm and human as the classrooms it comes from.`,
     challengeLabel: 'The Challenge',
     challenge: `Nonprofit digital design has a recurring problem: the websites that ask for the most trust often do the least to earn it. Generic stock photography, vague impact claims, and guilt-first copywriting have trained donors to tune out. Canann needed to break that pattern — not by looking more like a charity, but by looking more credible. The site had to lead with evidence over emotion, turning real impact numbers and real community stories into a platform that felt closer to a modern social enterprise than a traditional NGO appeal.`,
     approachLabel: 'The Approach',
-    approach: `We defined Canann's inner world as "small actions, big impact" — a platform that makes every donation tangible: a device in a child's hands, a pad that keeps a girl in school, a skill that builds a livelihood. The North Star, "where small actions lead to big impact," became the filter for every headline, cause description, and call to action. Visually, we moved Canann from charity to movement — warm photography of real learners and volunteers, confident impact numbers, and a clean editorial layout that positions the foundation closer to a modern social enterprise. Each of the four causes — Tech in School, Pad a Girl, GroundUp Skills, and Green Workforce — was designed as its own mini campaign with a clear goal, a human story, and a direct path to support.`,
-    execution: `Built in Next.js with Framer Motion, the platform delivers the full digital identity system end-to-end — homepage, four individual cause pages (each designed as a mini campaign), donation flow, and impact storytelling framework. Real numbers are presented as real proof: traceable donations, live impact counters, and photography that shows the humans behind the stats. A cause-as-campaign visual system gives each programme its own identity within a unified brand, so donors can navigate by the cause that moves them most.`,
-    outcomeText: `The result is a platform that turns grassroots impact into something a donor can see, trace, and trust — not just a charity website, but a proof-first digital movement. Canann can now communicate its four programmes clearly, showcase real community impact, and give donors a direct path from discovery to action. Where before the foundation existed only in grant documents and community rooms, it now has a digital presence as confident and credible as the work it represents.`,
+    approach: `The line “Where small actions lead to big impact” became the filter for every headline, cause and call to action. We moved Canann from charity to movement: warm photography of real students and volunteers, real numbers near the top of the page, and a clean editorial layout. Each of the four causes, Tech in School, Pad a Girl, GroundUp Skills and Green Workforce, has its own story, a clear funding goal and a direct way to support it.`,
+    execution: `Built in Next.js with Framer Motion, the site covers the homepage, four causes, donations, the team and a blog. Every cause shows who it is for, what has been raised and what is still needed, and the site states that 95% of funds go directly to programmes. The same identity then travelled into classrooms through Tech in School, run with YALI Network Abuja, on banners, posters and social posts.`,
+    outcomeText: `Canann now has a website that shows its work plainly: who it reaches, what it needs and where support goes. Visitors can follow a cause from its story to its funding goal and give in the same place, and the team carries the same identity into every school it visits.`,
     callout: {
       eyebrow: 'Deliverables',
       heading: 'A Movement-Focused Digital Platform',
@@ -251,24 +240,20 @@ export const projects: Record<string, ProjectData> = {
       ],
     },
     metrics: [
-      { value: '1,200+', label: 'Learners Trained',  desc: 'Reached across four active programmes since the foundation began' },
-      { value: '48+',    label: 'Active Volunteers', desc: 'On the ground across partner schools and communities in Nigeria' },
-      { value: '4',      label: 'Cause Programmes',  desc: 'Each its own mini campaign — Tech in School, Pad a Girl, GroundUp Skills, Green Workforce' },
+      { value: '1,800+', label: 'Students Trained', desc: 'In public secondary schools across Cross River State' },
+      { value: '4', label: 'Schools Visited', desc: 'With two Tech Clubs formed to keep students learning' },
+      { value: '27', label: 'Dedicated Volunteers', desc: 'Running sessions, mentoring clubs and building the offline journals' },
     ],
     quote: {
       text: `For the first time, when a donor lands on our site, they can see exactly where their money goes. That's what we needed — not just a website, but proof.`,
       author: 'Director, Canann Impact Foundation',
     },
     tags: ['Nonprofit', 'Web Design', 'Social Impact', 'Next.js', 'Nigeria'],
-    next: 'gtwa',
+    next: 'itona',
     bgClass: 'wk3',
     videoCaption: 'Platform walkthrough — cause pages, donation flow, and impact system, 2026',
-    gallery: [
-      '/canann-platform.jpg',
-      '/canann-advocacy.jpg',
-    ],
     heroImage: '/canann-hero.jpg',
-    sectionImages: ['/canann-community.jpg', '/canann-recognition.jpg', '/canann-classroom.jpg'],
+    liveUrl: 'https://canannimpact.org',
     heroSvg: (
       <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
         <rect x="20" y="40" width="220" height="24" rx="12" fill="rgba(255,255,255,0.9)" />
@@ -323,93 +308,61 @@ export const projects: Record<string, ProjectData> = {
     ],
   },
 
-  gtwa: {
+  itona: {
     num: '04',
-    client: 'GTWA',
-    type: 'Website Design',
-    year: '2025–2026',
-    tagline: `A digital home for girls and the mothers raising them.`,
-    heroStat: '4',
-    heroStatLabel: 'Programmes',
-    heroStatContext: `Mental health awareness, leadership building, mentorship sessions, and youth clubs — each with its own digital invitation.`,
-    overview: `Girls Talk with Abigail launched into the digital space with no online presence at all — a community initiative running real seminars, youth clubs, and mentorship sessions that was invisible to anyone searching for it. We built their first digital home: a website designed to answer the one question every worried parent asks before they commit.`,
-    challengeLabel: 'The Challenge',
-    challenge: `GTWA had no online presence despite an active, well-loved community programme. The real audience wasn't just the girls — it was the mothers and guardians searching for a trustworthy space to send their daughters. They needed to feel the initiative's care before they'd commit to it, and there was nowhere for them to look.`,
-    approachLabel: 'The Approach',
-    approach: `We defined GTWA's inner world as "a safe place to become" — a platform that feels less like an organisation's website and more like an open door. The North Star, "support the girl child, support the mother raising her," became the filter for every page, every word, and every image. Warm, approachable photography, soft typography, and a calm colour palette position the initiative as a space built on trust rather than authority. Each programme — mental health awareness, leadership building, mentorship sessions, youth clubs — reads as its own invitation, clearly explained and easy to act on.`,
-    execution: `Designed and built end-to-end as a full website from zero, this system gives GTWA its first real digital home — a place to explain its mission, showcase its programmes, and invite girls and mothers in without needing a single conversation first. Every page was built to answer the same question a worried parent might ask: is this safe, and is this for us?`,
-    outcomeText: `The result is GTWA's first true online presence — turning a community initiative that previously lived only in physical rooms and word-of-mouth into something discoverable, explainable, and shareable. Mothers and girls can now find the initiative, understand its mission, and see a clear path to get involved — something that simply didn't exist before. More than a website, GTWA now has a digital front door that matches the warmth of the work happening inside its seminars and mentorship sessions — making it easier for the initiative to grow beyond the rooms it started in.`,
-    callout: {
-      eyebrow: 'What we were solving',
-      heading: 'Invisible to the people who needed it most',
-      items: [
-        'Zero digital presence despite active seminars, youth clubs, and mentorship sessions running in real rooms',
-        'Primary audience: mothers searching for a trustworthy space — not just the girls themselves',
-        'Four programmes needed their own clear invitation: mental health, leadership, mentorship, and youth clubs',
-      ],
-    },
-    metrics: [
-      { value: '0 → 1', label: 'Online Presence', desc: 'First digital home — from word-of-mouth only to a fully discoverable website' },
-      { value: '4',     label: 'Programmes',       desc: 'Each clearly explained and easy to act on for mothers and girls' },
-      { value: '100%',  label: 'Built From Zero',  desc: 'Designed and built end-to-end with no prior digital infrastructure' },
-    ],
-    quote: {
-      text: `For the first time, a mother can find us, understand what we do, and feel confident bringing her daughter — without needing anyone to explain it.`,
-      author: 'Abigail, Founder · GTWA',
-    },
-    tags: ['Website Design', 'Community', 'Social Impact', 'Next.js', 'Youth Empowerment'],
+    client: 'ITONA',
+    type: 'Brand & Product Design',
+    year: '2026',
+    tagline: 'Answers you can check. A brand and product for founders making decisions with AI.',
+    heroStat: '',
+    heroStatLabel: '',
+    heroStatContext: '',
+    overview: 'Most AI answers sound equally sure, whether they rest on a thousand data points or three. Itona is a decision tool that shows the difference. Ask it a question, tell it what you know, and it shows what the answer stands on, what is missing and how strong the evidence is. Folde Studio is designing the brand and the product together.',
+    challengeLabel: 'Confidence isn’t accuracy',
+    challenge: 'A price, a hire or a launch date can look precise even when the evidence behind it is thin. The interface had to make uncertainty easy to see without making the answer hard to use. It also had to come back later and ask the question most tools skip: did it work?',
+    approachLabel: 'From the question to its source',
+    approach: 'Itona means direction in Yoruba, so the whole brand rises on one diagonal, with the question at the bottom left and its source at the top right. We tried solid bands, thin strokes, vertical bars and a letter i before settling on a mark with a single cut: the moment an answer gets checked. Forest and signal green, square corners and Geist carry that clarity through every surface.',
+    execution: 'In the product, each answer sits directly above the evidence it stands on. Facts the founder added are marked, gaps are labelled as missing, and a strength signal sums it up. When the evidence is thin, Itona suggests a small test before committing. On the agreed day it checks back, and those check-ins build a track record. The work so far covers the mark, guidelines, patterns, motion and a first working version of the product.',
+    outcomeText: '',
+    callout: { eyebrow: '', heading: '', items: [] },
+    metrics: [],
+    quote: { text: '', author: '' },
+    tags: ['Brand Identity', 'Product Design', 'Motion', 'AI'],
+    next: 'aya-vibe',
+    bgClass: 'wk5',
+    videoCaption: '',
+    heroImage: '/itona-case.png',
+    artifactUrl: 'https://claude.ai/artifact/5HvyFz3mrjPpKcZn4Sjktc',
+    heroSvg: <svg />,
+    gallerySvgs: [<svg key="one" />, <svg key="two" />, <svg key="three" />],
+  },
+
+  'aya-vibe': {
+    num: '05',
+    client: 'AYA VIBES',
+    type: 'Brand System & Website',
+    year: '2026',
+    tagline: 'Sip slow. Vibe loud. A Nigerian classic, bottled for the way we live now.',
+    heroStat: '3',
+    heroStatLabel: 'Flavours, one gold thread',
+    heroStatContext: '',
+    overview: 'In Hausa, aya means tigernut, and kunun aya is the creamy tigernut drink many Nigerians grew up on. Aya Vibes bottles it in three flavours: Irish Cream, Banana and Strawberry. The founder already had a logo she loved and asked us to build on it, not rebrand it. What was missing was a complete world around it, and a simple way for people to order.',
+    challengeLabel: 'An old favourite, a new vibe',
+    challenge: 'The easy route was to dress the drink up as a premium plant-based product. That would have thrown away its best asset: people already know it and love it. The work had to stay proudly Nigerian, feel young and social, and make ordering as easy as sending a message.',
+    approachLabel: 'The tigernut is the brand',
+    approach: 'Everything comes from the nut itself. Its soft, uneven outline frames photos and stickers, and its grooves and freckles make the pattern. Aya Gold does most of the work, with Nut Brown and Milk beside it, and each flavour colour appears only with its flavour. Fraunces brings the warmth, Poppins keeps things clear, and the voice talks the way you would describe the drink to a friend on WhatsApp.',
+    execution: 'The website opens on the bottle, lets people swipe through the flavours, shows the five ingredients in the base, and turns a basket into a ready-written WhatsApp order. Around it we built brand guidelines, a delivery bag, stickers and motion, all drawn from the same few pieces.',
+    outcomeText: 'Aya Vibes now has a live website and a brand kit that works as hard on a delivery bag as it does in a story.',
+    callout: { eyebrow: '', heading: '', items: [] },
+    metrics: [],
+    quote: { text: '', author: '' },
+    tags: ['Brand System', 'Web Design', 'Social', 'Motion', 'Food & Drink'],
     next: 'ovrae',
-    bgClass: 'wk4',
-    videoCaption: 'GTWA — first digital home for a community initiative built from zero, 2025–2026',
-    gallery: [],
-    heroSvg: (
-      <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
-        <circle cx="50"  cy="130" r="30" fill="rgba(255,255,255,0.9)" />
-        <circle cx="210" cy="60"  r="30" fill="rgba(255,255,255,0.9)" />
-        <circle cx="210" cy="200" r="30" fill="rgba(255,255,255,0.9)" />
-        <path d="M80 130 L180 68"  stroke="rgba(255,255,255,0.35)" strokeWidth="2" strokeLinecap="round" />
-        <path d="M80 130 L180 196" stroke="rgba(255,255,255,0.35)" strokeWidth="2" strokeLinecap="round" />
-        <path d="M180 68 L180 196" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 4" />
-        <circle cx="50"  cy="130" r="12" fill="rgba(255,255,255,0.35)" />
-        <circle cx="210" cy="60"  r="12" fill="rgba(255,255,255,0.35)" />
-        <circle cx="210" cy="200" r="12" fill="rgba(255,255,255,0.35)" />
-      </svg>
-    ),
-    gallerySvgs: [
-      <svg key="g1" width="100%" height="100%" viewBox="0 0 400 500" fill="none">
-        <rect x="20" y="20" width="360" height="50" rx="8" fill="rgba(255,255,255,0.12)" />
-        <rect x="36" y="34" width="80" height="10" rx="5" fill="rgba(255,255,255,0.6)" />
-        <rect x="290" y="32" width="72" height="18" rx="9" fill="rgba(255,255,255,0.5)" />
-        <rect x="20"  y="90"  width="170" height="130" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-        <rect x="210" y="90"  width="170" height="130" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-        <rect x="36"  y="108" width="60" height="6" rx="3" fill="rgba(255,255,255,0.3)" />
-        <rect x="36"  y="124" width="100" height="40" rx="6" fill="rgba(255,255,255,0.7)" />
-        <rect x="36"  y="172" width="80" height="6" rx="3" fill="rgba(255,255,255,0.2)" />
-        <rect x="226" y="108" width="60" height="6" rx="3" fill="rgba(255,255,255,0.3)" />
-        <rect x="20" y="240" width="360" height="100" rx="10" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-        {[0,1,2,3,4,5,6].map((i) => (
-          <rect key={i} x={36 + i * 48} y={320 - i * 18} width="36" height={20 + i * 18} rx="4" fill={`rgba(255,255,255,${0.15 + i * 0.08})`} />
-        ))}
-        <rect x="20" y="360" width="360" height="120" rx="10" fill="rgba(255,255,255,0.05)" />
-      </svg>,
-      <svg key="g2" width="100%" height="100%" viewBox="0 0 300 300" fill="none">
-        {[0,1,2,3].map((i) => (
-          <g key={i}>
-            <circle cx="40" cy={56 + i * 64} r="16" fill={i === 0 ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.15)'} />
-            <rect x="68" y={49 + i * 64} width="140" height="8" rx="4" fill={`rgba(255,255,255,${0.5 - i * 0.1})`} />
-            <rect x="68" y={63 + i * 64} width="100" height="6" rx="3" fill={`rgba(255,255,255,${0.25 - i * 0.05})`} />
-            {i < 3 && <line x1="40" y1={73 + i * 64} x2="40" y2={88 + i * 64} stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" strokeDasharray="3 3" />}
-          </g>
-        ))}
-      </svg>,
-      <svg key="g3" width="100%" height="100%" viewBox="0 0 300 300" fill="none">
-        <circle cx="150" cy="110" r="50" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" strokeDasharray="4 4" />
-        <path d="M135 110 L147 122 L167 100" stroke="rgba(255,255,255,0.8)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="60"  y="182" width="180" height="10" rx="5" fill="rgba(255,255,255,0.4)" />
-        <rect x="80"  y="200" width="140" height="8"  rx="4" fill="rgba(255,255,255,0.2)" />
-        <rect x="100" y="226" width="100" height="32" rx="16" fill="rgba(255,255,255,0.7)" />
-        <rect x="30"  y="272" width="240" height="6"  rx="3" fill="rgba(255,255,255,0.08)" />
-      </svg>,
-    ],
+    bgClass: 'wk6',
+    videoCaption: '',
+    heroImage: '/projects/aya-vibe/sky-hero.jpg',
+    liveUrl: 'https://ayavibes.vercel.app',
+    heroSvg: <svg />,
+    gallerySvgs: [<svg key="one" />, <svg key="two" />, <svg key="three" />],
   },
 }

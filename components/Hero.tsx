@@ -1,20 +1,21 @@
-import React from 'react'
-import Image from 'next/image'
+import { caseFonts } from '@/lib/caseFonts'
+import HeroGallery from './HeroGallery'
 
 export default function Hero() {
   return (
-    <section id="hero">
+    <section id="hero" className={caseFonts}>
       <h1 className="hero-headline">Folde Studio.</h1>
 
       <div className="hero-bottom">
         <div className="hero-bottom-left">
           <div className="hero-who-label">
-            <span className="hero-who-dot">○</span>
+            <span className="hero-who-dot" aria-hidden="true" />
             <span className="hero-who-text">Who we are</span>
             <div className="hero-who-line" />
           </div>
           <p className="hero-desc">
-            We are a creative product and digital studio building thoughtful brands and digital experiences for ambitious companies. </p>
+            Folde is a brand and digital product studio. We turn big ideas and vibe-coded products into brands, websites and apps people understand and trust.
+          </p>
           <div className="hero-ctas">
             <a href="#work" className="hero-btn-primary">See Our Work</a>
             <a href="/contact" className="hero-btn-secondary">Start a Project</a>
@@ -22,14 +23,7 @@ export default function Hero() {
         </div>
 
         <div className="hero-bottom-right">
-          <Image
-            src="/hero image.gif"
-            alt="Folde Studio"
-            width={200}
-            height={220}
-            unoptimized
-            className="hero-image"
-          />
+          <HeroGallery />
         </div>
       </div>
 

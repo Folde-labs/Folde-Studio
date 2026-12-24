@@ -1,41 +1,44 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
+import FlowVideo from '@/components/FlowVideo'
 
 const services = [
   {
     num: '01',
     title: 'Brand Identity',
     capabilities: ['Logo & Visual Identity', 'Brand Guidelines', 'Typography Systems', 'Color Strategy', 'Brand Voice & Messaging'],
-    img: '/work1.png',
+    img: '/projects/services/brand.jpg',
   },
   {
     num: '02',
     title: 'Web Design',
     capabilities: ['Responsive Design', 'Clean UI Layout', 'Fast Loading Speed', 'Conversion Focused Design', 'Cross-Browser Compatibility'],
-    img: '/work2.avif',
+    img: '/projects/services/web.jpg',
   },
   {
     num: '03',
     title: 'UI/UX Design',
     capabilities: ['User Research', 'Wireframing', 'Prototyping', 'Usability Testing', 'Interaction Design'],
-    img: '/work3.avif',
+    img: '/tirra-app-dark-1.jpg',
   },
   {
     num: '04',
     title: 'Motion & Animation',
     capabilities: ['Brand Films', 'Micro-interactions', 'Scroll Animation', 'Motion Graphics', 'Video Production'],
-    img: '/work4.png',
+    img: '/projects/ovrae/o-print-poster.jpg',
+    film: '/projects/ovrae/o-print.mp4',
   },
   {
     num: '05',
     title: 'Digital Strategy',
     capabilities: ['Audience Research', 'Brand Positioning', 'Content Strategy', 'Growth Roadmap', 'Market Analysis'],
-    img: '/work1.png',
+    img: '/projects/canann/merch-notebook.jpg',
   },
   {
     num: '06',
     title: 'eCommerce Design',
     capabilities: ['Shopify Design', 'Product UX', 'Checkout Optimisation', 'Conversion Strategy', 'Performance Design'],
-    img: '/work2.avif',
+    img: '/projects/services/shop.jpg',
   },
 ]
 
@@ -52,8 +55,8 @@ export default function Services() {
         </div>
       </div>
       <div className="svc-list">
-        {services.map((s) => (
-          <div key={s.num} className="svc-row reveal">
+        {services.map((s, i) => (
+          <div key={s.num} className="svc-row" style={{ '--i': i } as CSSProperties}>
             <div className="svc-row-left">
               <span className="svc-row-num">({s.num})</span>
               <h3 className="svc-row-title">{s.title}</h3>
@@ -64,7 +67,9 @@ export default function Services() {
               ))}
             </ul>
             <div className="svc-row-img">
-              <Image src={s.img} alt={s.title} width={900} height={650} sizes="(max-width: 768px) 100vw, 40vw" />
+              {s.film
+                ? <FlowVideo compact src={s.film} poster={s.img} width={1728} height={2160} label="Ovrae O print in motion" />
+                : <Image src={s.img} alt="" width={1600} height={1000} quality={90} sizes="(max-width: 768px) 100vw, 62vw" />}
             </div>
           </div>
         ))}

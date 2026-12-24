@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navLinks: { label: string; href: string; badge?: string; external?: boolean }[] = [
-  { label: 'Projects', href: '/work', badge: '04' },
+  { label: 'Projects', href: '/work', badge: '05' },
   { label: 'Services', href: '/#services' },
   { label: 'Folde Labs', href: 'https://labs.folde.work', external: true },
   { label: 'Contact', href: '/contact' },

@@ -1,3 +1,4 @@
+import { Spark, Stars } from '@/components/Icons'
 import Image from 'next/image'
 
 export default function Why() {
@@ -6,7 +7,7 @@ export default function Why() {
       <div className="why-header reveal">
         <div className="why-header-left">
           <div className="why-eyebrow">
-            <span className="why-star">✦</span>
+            <span className="why-star"><Spark /></span>
             <span>Why Choose Us</span>
           </div>
           <h2 className="why-headline">
@@ -31,7 +32,7 @@ export default function Why() {
         </div>
 
         <div className="why-card-quote reveal reveal-delay-1">
-          <div className="why-stars">★★★★★</div>
+          <div className="why-stars"><Stars /></div>
           <p className="why-quote">
             &ldquo;Before the rebrand, users couldn&apos;t explain what the product was for. After,
             they were funding wallets and moving money through it. That shift didn&apos;t come
@@ -47,7 +48,7 @@ export default function Why() {
         </div>
 
         <div className="why-card-quote reveal reveal-delay-1 addColor">
-          <div className="why-stars">★★★★★</div>
+          <div className="why-stars"><Stars /></div>
           <p className="why-quote">
             &ldquo;For the first time, when a donor lands on our site, they can see exactly
             where their money goes. That&apos;s what we needed — not just a website, but

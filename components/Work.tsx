@@ -1,9 +1,11 @@
 'use client'
 
+import { Chevron } from '@/components/Icons'
 import { useState, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import ItonaMark from '@/components/ItonaMark'
 
 type Project = {
   id: string
@@ -15,6 +17,7 @@ type Project = {
   desc: string
   tags: string[]
   bg: string
+  image?: string
   logoSvg: React.ReactNode
   cardSvg: React.ReactNode
 }
@@ -24,12 +27,13 @@ const projects: Project[] = [
     id: 'ovrae',
     num: '01',
     client: 'OVRAE',
-    type: 'Brand Identity & Packaging',
-    stat: '100%',
-    statLabel: 'ORGANIC MATERIALS',
-    desc: `Built a quiet luxury brand and carry system for an organic feminine care label — positioning Ovrae as the first in the African market to combine full-stack organic transparency with dignified, skincare-grade design.`,
-    tags: ['Brand Identity', 'Packaging Design', 'Wellness'],
+    type: 'Brand Identity, Packaging & Campaign',
+    stat: '5',
+    statLabel: 'FLOW LEVELS, ONE SYSTEM',
+    desc: 'Rebuilt a period care brand to be seen, not hidden. One flowing illustration, a loud palette and a pad range you can read by colour, carried from the box to the billboard.',
+    tags: ['Brand Identity', 'Packaging Design', 'Campaign'],
     bg: 'wk1',
+    image: '/projects/ovrae/card.jpg',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
         <circle cx="13" cy="13" r="11" stroke="currentColor" strokeWidth="2" />
@@ -52,7 +56,7 @@ const projects: Project[] = [
     type: 'Fintech Rebrand & Product Design',
     stat: '600+',
     statLabel: 'PERSON WAITLIST',
-    desc: `Rebuilt a crypto banking product from viral infamy to earned trust — new name, new identity, new design system across iOS, Android, and web. Flow cut from 9 steps to 3. Zero funding raised.`,
+    desc: `Rebuilt a crypto banking product from viral infamy to earned trust — new name, new identity, new design system across iOS, Android, and web. Transaction steps reduced by 30%. Zero funding raised.`,
     tags: ['Fintech', 'Product Design', 'Rebrand'],
     bg: 'wk2',
     logoSvg: (
@@ -72,11 +76,11 @@ const projects: Project[] = [
     id: 'canann',
     num: '03',
     client: 'CANANN',
-    type: 'Nonprofit Digital Identity & Web Design',
-    stat: '48+',
-    statLabel: 'ACTIVE VOLUNTEERS',
-    desc: 'Built a proof-first digital platform for a grassroots Nigerian foundation — turning real impact numbers into a credible, movement-grade identity that positions Canann closer to a social enterprise than a traditional NGO.',
-    tags: ['Nonprofit', 'Web Design', 'Social Impact'],
+    type: 'Technology Partnership, Web & Campaign Design',
+    stat: '27',
+    statLabel: 'DEDICATED VOLUNTEERS',
+    desc: 'We are Canann’s technology partner. We built and look after their website, and design the banners, journals and campaigns the team takes into classrooms.',
+    tags: ['Tech Partner', 'Web Design', 'Campaign'],
     bg: 'wk3',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
@@ -94,31 +98,37 @@ const projects: Project[] = [
     ),
   },
   {
-    id: 'gtwa',
+    id: 'itona',
     num: '04',
-    client: 'GTWA',
-    type: 'Website Design',
-    stat: '0 → 1',
-    statLabel: 'DIGITAL PRESENCE',
-    desc: 'Built the first digital home for a community initiative running seminars, youth clubs, and mentorship sessions entirely offline — making it discoverable, explainable, and shareable.',
-    tags: ['Website Design', 'Community', 'Social Impact'],
-    bg: 'wk4',
+    client: 'ITONA',
+    type: 'Brand & Product Design',
+    stat: '',
+    statLabel: '',
+    desc: 'A brand and product for founders making decisions with AI. Every answer shows what it stands on, what is missing and how strong the evidence is.',
+    tags: ['Brand Identity', 'Product Design', 'AI'],
+    bg: 'wk5',
+    image: '/projects/itona/card.jpg',
+    logoSvg: <ItonaMark size={26} />,
+    cardSvg: <ItonaMark size={96} />,
+  },
+  {
+    id: 'aya-vibe',
+    num: '05',
+    client: 'AYA VIBES',
+    type: 'Brand System & Website',
+    stat: '3',
+    statLabel: 'FLAVOURS, ONE GOLD THREAD',
+    desc: 'Built on the founder’s own logo to give a much-loved Nigerian tigernut drink a full brand world, and a website that takes orders on WhatsApp.',
+    tags: ['Brand System', 'Web Design', 'Motion'],
+    bg: 'wk6',
+    image: '/projects/aya-vibe/card-coconut.jpg',
     logoSvg: (
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-        <circle cx="6" cy="13" r="3.5" fill="currentColor" />
-        <circle cx="20" cy="6" r="3.5" fill="currentColor" />
-        <circle cx="20" cy="20" r="3.5" fill="currentColor" />
-        <path d="M9.5 13L16.5 8M9.5 13L16.5 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M13 3c6 0 10 4 9.5 10S18 23 12 23 3 18.500 3.500 12.500 7 3 13 3Z" stroke="currentColor" strokeWidth="2" />
+        <path d="M8 9c3 1.500 7 1.500 10 0M7 14c4 1.500 8 1.500 12 0M9 19c2.500 1 5.500 1 8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
-    cardSvg: (
-      <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
-        <circle cx="20" cy="48" r="12" fill="rgba(255,255,255,0.9)" />
-        <circle cx="76" cy="22" r="12" fill="rgba(255,255,255,0.9)" />
-        <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.9)" />
-        <path d="M32 48L64 28M32 48L64 68" stroke="rgba(255,255,255,0.55)" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-    ),
+    cardSvg: null,
   },
 ]
 
@@ -174,7 +184,7 @@ function WorkItem({ p }: { p: Project }) {
     >
       <div className={`work-card-bg ${p.bg}`}>
         <Image
-          src={`/work${p.bg.replace('wk', '')}.${p.bg === 'wk1' || p.bg === 'wk4' ? 'png' : 'avif'}`}
+          src={p.image ?? `/work${p.bg.replace('wk', '')}.${p.bg === 'wk1' || p.bg === 'wk4' ? 'png' : 'avif'}`}
           alt={p.client}
           className="work-card-img"
           width={1400}
@@ -189,10 +199,10 @@ function WorkItem({ p }: { p: Project }) {
           <span className="work-item-logo-name">{p.client}</span>
         </div>
         <div className="work-item-bottom">
-          <div className="work-item-stat">
+          {p.stat && <div className="work-item-stat">
             <span className="work-item-stat-num">{prefix}{count}{suffix}</span>
             <span className="work-item-stat-label">{p.statLabel}</span>
-          </div>
+          </div>}
           <p className="work-item-desc">{p.desc}</p>
           <div className="work-item-tags">
             {p.tags.map((tag) => (
@@ -205,9 +215,7 @@ function WorkItem({ p }: { p: Project }) {
             onClick={(e) => e.stopPropagation()}
           >
             View Case Study
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Chevron size={12} />
           </Link>
         </div>
       </div>
@@ -245,9 +253,7 @@ export default function Work() {
         </div>
         <Link href="/work" className="work-all-link">
           View All Projects
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Chevron size={14} />
         </Link>
       </div>
       <WorkGrid />
