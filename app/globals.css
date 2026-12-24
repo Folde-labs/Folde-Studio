@@ -3699,7 +3699,6 @@ footer {
 .hero-gallery-item[data-pos='-1'] { z-index: 2; transform: translateX(-47%) scale(.86); }
 .hero-gallery-item[data-pos='2'] { z-index: 1; opacity: 0; transform: translateX(25%) scale(.7); }
 .hero-gallery-item[data-pos='-2'] { z-index: 1; opacity: 0; transform: translateX(-25%) scale(.7); }
-.hero-gallery-toggle { position: absolute; right: 0; bottom: -44px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #000; cursor: pointer; }
 @media (min-width: 1025px) { .hero-bottom:has(.hero-gallery) { padding-right: 110px; } }
 @media (min-width: 769px) { .hero-bottom:has(.hero-gallery) { flex-wrap: nowrap; } .hero-bottom:has(.hero-gallery) .hero-bottom-left { flex-basis: 0; } }
 @media (min-width: 769px) and (max-width: 1024px) { .hero-gallery { --gw: min(24vw, 29svh); } }

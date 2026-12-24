@@ -13,7 +13,7 @@ const services = [
     num: '02',
     title: 'Web Design',
     capabilities: ['Responsive Design', 'Clean UI Layout', 'Fast Loading Speed', 'Conversion Focused Design', 'Cross-Browser Compatibility'],
-    img: '/projects/services/web-tirra.jpg',
+    img: '/projects/services/web-midnight.jpg',
   },
   {
     num: '03',

@@ -7,17 +7,16 @@ import { projectCards } from '@/lib/projectCards'
 
 const count = projectCards.length
 
-/** Looping stack of project covers. Pauses on hover and focus, and has its own pause button. */
+/** Looping stack of project covers. Pauses on hover and focus, and stays still for reduced motion. */
 export default function HeroGallery() {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [held, setHeld] = useState(false)
 
   useEffect(() => {
-    if (paused || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setInterval(() => setActive((i) => (i + 1) % count), 2600)
     return () => window.clearInterval(timer)
-  }, [paused, held])
+  }, [held])
 
   return (
     <div className="hero-gallery" role="group" aria-label="Selected projects" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
@@ -42,11 +41,6 @@ export default function HeroGallery() {
           )
         })}
       </div>
-      <button type="button" className="hero-gallery-toggle" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play project gallery' : 'Pause project gallery'}>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-          {paused ? <path d="M3.500 1.500v11l9-5.500z" /> : <path d="M3 2h3v10H3zM8 2h3v10H8z" />}
-        </svg>
-      </button>
     </div>
   )
 }
