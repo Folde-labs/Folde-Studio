@@ -46,65 +46,30 @@ img { display: block; width: 100%; }
 .loader {
   position: fixed;
   inset: 0;
-  background: #090705;
   z-index: 9999;
-  overflow: hidden;
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.loader--exit {
-  transform: translateY(-100%);
-}
-.loader-track {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-}
-.loader-line {
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent-from) 0%, var(--accent-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090705;
+  color: #fff;
+  animation: loader-lift .5s cubic-bezier(.76, 0, .24, 1) .55s forwards;
 }
 .loader-label {
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.loader-line {
   position: absolute;
-  top: -22px;
-  white-space: nowrap;
-  transform: translateX(10px);
-  font-family: var(--font-head), sans-serif;
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-from) 0%, var(--accent-mid) 100%);
+  transform-origin: left;
+  animation: loader-line .55s cubic-bezier(.4, 0, .2, 1) both;
 }
-.loader-panel-wrap {
-  position: absolute;
-  bottom: 48px;
-  right: 320px;
-  width: 150px;
-  height: 180px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.loader-panel-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.loader-count {
-  position: absolute;
-  bottom: 40px;
-  right: 64px;
-  font-family: var(--font-head), sans-serif;
-  font-weight: 800;
-  font-size: clamp(80px, 14vw, 180px);
-  letter-spacing: -0.06em;
-  line-height: 0.85;
-  color: rgba(255,255,255,0.06);
-  user-select: none;
-  pointer-events: none;
-}
+@keyframes loader-lift { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes loader-line { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }
 
 /* ─── SCROLLBAR ─── */
 ::-webkit-scrollbar { width: 3px; }
@@ -2964,10 +2929,6 @@ footer {
   .hero-desc { font-size: 16px; }
   .hero-scroll-vertical { display: none; }
 
-  /* ── Loader ── */
-  .loader-panel-wrap { right: 24px; bottom: 140px; width: 110px; height: 130px; }
-  .loader-count { right: 24px; bottom: 24px; font-size: clamp(64px, 22vw, 110px); }
-
   /* ── Work ── */
   .work-header { padding: 48px 24px 40px; flex-direction: column; align-items: flex-start; gap: 20px; }
   .work-grid { grid-template-columns: 1fr; gap: 20px; padding: 0 24px 24px; }
@@ -3810,8 +3771,6 @@ footer {
 .device-phone { width: calc(50% - 10px); max-width: 260px; height: auto; border: clamp(4px, .5vw, 8px) solid #05100d; border-radius: clamp(20px, 2.200vw, 36px); }
 .device-phone:last-child { margin-top: 14%; }
 .device-phone:first-child { margin-bottom: 14%; }
-.scene-patterns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.scene-patterns svg { display: block; width: 100%; height: auto; }
 .scene-phones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .scene-phones > div { display: grid; place-items: center; padding: clamp(48px, 7vw, 110px) 20px; }
 .scene-phones img { width: min(64%, 340px); height: auto; border: clamp(6px, .7vw, 10px) solid #17110d; border-radius: clamp(28px, 3.400vw, 52px); box-shadow: 0 40px 60px -30px rgba(58,36,20,.5); }
@@ -3875,6 +3834,7 @@ footer {
 @media (max-width: 700px) {
   .case-open { margin: 0 6px 6px; padding-top: 76px; }
   .case-open-art { height: calc(82svh - 76px); }
+  .case-open-art.is-short { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
   .case-open-top { top: 76px; padding: 14px; }
   .case-open-name { left: 14px; right: 14px; bottom: 12px; font-size: 27vw; }
   .case-next { height: 74svh; margin: 0 6px 6px; }
@@ -3905,7 +3865,6 @@ footer {
   .scene-flavours > div { aspect-ratio: 4 / 5; }
   .scene-phones { gap: 6px; }
   .scene-devices { grid-template-columns: 1fr; gap: 6px; }
-  .scene-patterns { grid-template-columns: 1fr 1fr; gap: 6px; }
   .scene-phones > div { padding: 36px 12px; }
   .scene-phones img { width: 84%; border-width: 4px; border-radius: 22px; }
   .scene-banners { display: flex; overflow-x: auto; scrollbar-width: none; }
