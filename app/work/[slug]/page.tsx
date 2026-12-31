@@ -52,7 +52,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Nav />
       <main className={`case-page ${caseFonts}`} data-font={story.theme.font}>
         <header className="case-open">
-          <div className="case-open-art">
+          <div className={`case-open-art${story.heroShortOnPhones ? ' is-short' : ''}`}>
             <Image src={story.hero.src} alt={story.hero.alt} width={story.hero.width} height={story.hero.height} sizes="(max-width: 700px) 180vw, 100vw" quality={90} preload style={{ objectPosition: story.heroFocus }} />
             <div className="case-open-shade" />
             <h1 className={`case-open-name${story.heroHasName ? ' sr-only' : ''}`}>{p.client}</h1>

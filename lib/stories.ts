@@ -8,6 +8,8 @@ export type StoryTheme = {
 export type StoryBlock =
   /** A chapter of the written case study, from lib/projects. */
   | { kind: 'essay'; chapter: 'challenge' | 'approach' | 'execution' }
+  /** An extra chapter, written here. */
+  | { kind: 'essay'; chapter?: undefined; title: string; text: string }
   /** One or more images side by side. `cols` is a CSS grid track list. */
   | { kind: 'row'; cols?: string; ratio: string; items: ProjectMedia[]; caption?: string }
   /** A line-up that slides sideways on its own. */
@@ -19,7 +21,7 @@ export type StoryBlock =
   /** A tall film standing in a wide panel of its own backdrop. */
   | { kind: 'film'; title: string; accent: string; body: string; video: ProjectMedia }
   | { kind: 'reels'; title: string; intro: string; items: ProjectMedia[] }
-  | { kind: 'scene'; name: 'ovrae-marks' | 'aya-marks' | 'aya-flavours' | 'aya-phones' | 'canann-marks' | 'canann-devices' | 'canann-banners' | 'itona-system' | 'itona-patterns'; caption?: string }
+  | { kind: 'scene'; name: 'ovrae-marks' | 'aya-marks' | 'aya-flavours' | 'aya-phones' | 'canann-marks' | 'canann-devices' | 'canann-banners' | 'itona-system'; caption?: string }
 
 export type Story = {
   theme: StoryTheme
@@ -29,6 +31,8 @@ export type Story = {
   heroHasName?: boolean
   /** What to keep in view when the opening image is cropped, as a CSS object-position. */
   heroFocus?: string
+  /** Makes the hero shorter on phones, so a wide logo in it isn't cut off. */
+  heroShortOnPhones?: boolean
   headline: string
   blocks: StoryBlock[]
 }
@@ -187,72 +191,83 @@ export const stories: Record<string, Story> = {
 
   itona: {
     theme: { font: 'geist' },
-    hero: img('itona/guidelines-poster', 2880, 1620, 'Itona logo on a flowing green gradient'),
+    hero: img('itona/cover-v2', 2880, 1620, 'Itona logo with its new rounded frame, on dark glass over a flowing green gradient'),
     heroHasName: true,
-    headline: 'Answers you can check',
+    heroShortOnPhones: true,
+    headline: 'Ask for directions',
     blocks: [
-      { kind: 'scene', name: 'itona-system' },
-      { kind: 'row', ratio: '1 / 1', items: [
-        img('itona/logo-canvas', 1800, 1800, 'Itona logo in forest on canvas'),
-        img('itona/logo-forest', 1800, 1800, 'Itona logo in white on forest green'),
-        img('itona/logo-signal', 1800, 1800, 'Itona logo in forest on signal green'),
-        img('itona/logo-aura', 1800, 1800, 'Itona logo in white on the flowing green aura'),
-      ] },
-      { kind: 'row', ratio: '16 / 9', items: [film('itona/guidelines', 2880, 1620, 'Itona brand guidelines in motion')] },
+      { kind: 'row', ratio: '8 / 5', items: [img('itona/brand-board', 3200, 2000, 'Itona brand board: rounded logo, palette, type, a phone screen, the green path through a field, and real product bottles')] },
       { kind: 'essay', chapter: 'challenge' },
-      { kind: 'statement', bg: '#34d27b', fg: '#0b2a20', accent: '#f3f3ee', text: 'One cut: the moment an answer *gets checked.*', body: 'Itona means direction in Yoruba. The whole brand rises on one diagonal, from the question at the bottom left to its source at the top right.' },
-      { kind: 'row', ratio: '16 / 10', items: [img('itona/mark-process', 3200, 2000, 'Rejected directions for the Itona mark beside the final mark with its single cut')] },
-      { kind: 'row', ratio: '1 / 1', items: [
-        img('itona/mark-light', 1800, 1800, 'The Itona mark on mist'),
-        img('itona/mark-dark', 1800, 1800, 'The Itona mark in signal green on forest'),
-        img('itona/mark-sizes', 1800, 1800, 'The Itona mark at five sizes, down to 16 pixels'),
-      ] },
+      { kind: 'row', ratio: '3 / 1', items: [img('itona/banner', 3000, 1000, 'Itona banner reading Where do I start? Right here. beside a row of dark purple bottles')] },
       { kind: 'essay', chapter: 'approach' },
-      { kind: 'strip', ratio: '1 / 1', label: 'Itona diagrams', items: [
-        img('itona/diagram-path', 1800, 1800, 'Diagram: a path from a question to its source'),
-        img('itona/diagram-fork', 1800, 1800, 'Diagram: one question reaching a different source for each founder'),
-        img('itona/diagram-missing', 1800, 1800, 'Diagram: a path stopping short of a missing source'),
-        img('itona/diagram-chain', 1800, 1800, 'Diagram: an answer traced through a summary to the original'),
-        img('itona/diagram-coverage', 1800, 1800, 'Diagram: a grid of what is covered and what is not'),
-        img('itona/diagram-coverage-added', 1800, 1800, 'Diagram: the same grid with new sources added'),
-        img('itona/diagram-scorecard', 1800, 1800, 'Diagram: fifteen questions waiting to be checked'),
-      ] },
-      { kind: 'row', ratio: '3 / 2', items: [
-        img('itona/aura-dark', 2700, 1800, 'The Itona aura: a band of green light on forest'),
-        img('itona/aura-light', 2700, 1800, 'The Itona aura in its light version'),
+      { kind: 'row', cols: '1fr 1fr', ratio: '1 / 1', items: [
+        img('itona/logo-journey', 2160, 2160, 'Nine steps to one logo: folder, solid path, letter i, thin path, thin lines, bars across, bars upright, one cut, and today’s rounded mark'),
+        img('itona/mark-dark-v2', 1800, 1800, 'The Itona mark in a rounded signal green frame on forest'),
       ] },
       { kind: 'row', ratio: '1 / 1', items: [
-        img('itona/blocks-dark', 1800, 1800, 'Three green columns rising to the right on forest'),
-        img('itona/stroke-light', 1800, 1800, 'A field of diagonal strokes on canvas'),
-        img('itona/blocks-light', 1800, 1800, 'Three green columns rising to the right on canvas'),
+        img('itona/logo-canvas-v2', 1800, 1800, 'Itona logo with a forest green frame on canvas'),
+        img('itona/logo-forest-v2', 1800, 1800, 'Itona logo with a signal green frame on forest'),
+        img('itona/logo-signal-v2', 1800, 1800, 'Itona logo in one dark colour on signal green'),
+        img('itona/logo-aura-v2', 1580, 1580, 'Itona logo on dark glass over the green gradient'),
       ] },
-      { kind: 'row', ratio: '16 / 10', items: [img('itona/showcase', 3200, 2000, 'Itona brand board with the logo, palette, type, mark, app screen, pattern and moss texture')] },
-      { kind: 'row', cols: '1fr 1fr', ratio: '4 / 5', items: [
-        img('itona/photo-moss', 1600, 2400, 'Bright green moss over rock'),
-        img('itona/photo-jar', 1600, 2016, 'An open cream jar in sunlight'),
+      { kind: 'scene', name: 'itona-system' },
+      { kind: 'row', ratio: '16 / 9', items: [film('itona/guidelines-v2', 1920, 1080, 'Itona brand guidelines in motion')] },
+      { kind: 'row', ratio: '1 / 1', items: [
+        img('itona/mark-light-v2', 1800, 1800, 'The Itona mark in a rounded forest frame on mist'),
+        img('itona/mark-sizes-v2', 1800, 1800, 'The rounded Itona mark at five sizes, from large to very small'),
+        img('itona/diagram-path', 1800, 1800, 'Diagram: a path from a question to its source'),
       ] },
-      { kind: 'row', cols: '1fr 1fr', ratio: '3 / 2', caption: 'Brand photography direction. Photos by Nicholas Bullett, Birgith Roosipuu, Tom Rumble and Tosin Ayano.', items: [
-        img('itona/photo-stamp', 1600, 1067, 'Hands pressing an ink stamp onto paper'),
-        img('itona/photo-market', 1600, 900, 'A busy Lagos market under umbrellas'),
+      { kind: 'row', ratio: '1 / 1', caption: 'The brand and its bottles, before and after.', items: [
+        img('itona/before-after-brand', 2160, 2160, 'Before and after: the first Itona brand board, with some parts blurred, above today’s board'),
+        img('itona/before-after-bottles', 2160, 2160, 'First, then, now: the same post with a cartoon bottle, a drawn bottle and a real serum bottle'),
       ] },
       { kind: 'essay', chapter: 'execution' },
-      { kind: 'row', ratio: '16 / 10', items: [img('itona/product-flow', 3200, 2000, 'Five Itona phone screens: ask, the answer, check in, what happened and the track record')] },
-      { kind: 'row', ratio: '4 / 5', caption: 'Design in progress. The decisions shown are samples.', items: [
-        img('itona/answer-card', 2160, 2700, 'Itona answer card listing the evidence it stands on, with a thin evidence warning'),
-        img('itona/check-in', 2160, 2700, 'Itona check-in card asking what actually happened'),
+      { kind: 'row', ratio: '8 / 5', caption: 'Before: a full dashboard. After: one question.', items: [
+        img('itona/product-before', 1280, 800, 'Before: the first Itona product, a dashboard with a menu, a long answer, a form and a test all on one screen'),
+        img('itona/product-now', 2160, 1350, 'After: Itona asking What are you making? with buttons for soap, skincare, pads, hair care and something else'),
+      ] },
+      { kind: 'row', ratio: '3 / 5', items: [
+        img('itona/ask-decide', 780, 1300, 'Itona asking What are you deciding? with three pill buttons: set a price, pick a launch date, choose where to sell'),
+        img('itona/ask-cost', 780, 1300, 'Itona asking What does one cost you to make? with 1,450 naira typed in'),
+        img('itona/ask-answer', 780, 1300, 'Itona answer: start at 3,000 naira and test 3,600. It says the evidence is thin, shows what is missing and suggests a two-week test'),
       ] },
       { kind: 'row', ratio: '1 / 1', items: [
-        img('itona/icons', 1800, 1800, 'Eight square-cut Itona icons on mint'),
-        img('itona/answer', 1800, 1800, 'Itona answer card with its sources marked verified and summary'),
+        img('itona/before-after-buttons', 2160, 2160, 'Before and after: square buttons and cards beside pill buttons and soft cards'),
+        img('itona/icons-v2', 1800, 1800, 'Eight round Itona icons with soft line ends, on mint'),
       ] },
-      { kind: 'strip', ratio: '4 / 5', label: 'Itona post frames', items: [
-        img('itona/post-3', 2160, 2700, 'Itona post reading Designing I don’t know'),
-        img('itona/post-2', 2160, 2700, 'Itona post reading Same question, different founder, different answer'),
-        img('itona/post-4', 2160, 2700, 'Itona post reading Who checks the checker?'),
-        img('itona/post-6', 2160, 2700, 'Itona post reading I asked founders for their hardest questions'),
+      { kind: 'row', ratio: '16 / 9', items: [film('itona/brandbook-tour', 1920, 1080, 'A tour of the interactive Itona brandbook')] },
+      { kind: 'essay', title: 'Made for people who make things', text: 'The posts use questions founders ask, next to real products. The same green path runs through the signs, the cards, the tote and the landscape.' },
+      { kind: 'strip', ratio: '4 / 5', label: 'Itona posts', items: [
+        img('itona/post-start', 1080, 1350, 'Itona post reading Where do I start? above a red and a yellow soap bottle'),
+        img('itona/post-maker', 1080, 1350, 'Itona post reading Who can make it for me? above a glow serum bottle'),
+        img('itona/post-price', 1080, 1350, 'Itona post reading What should I charge? with a tilted beard oil bottle'),
+        img('itona/post-heat', 1080, 1350, 'Itona post reading Will it melt in Lagos heat? above a jar of body butter'),
+        img('itona/post-import', 1080, 1350, 'Itona post reading Import it, or make it here? above two sanitary pads'),
+        img('itona/post-made', 1080, 1350, 'Itona post reading You made it. Now what? above an unlabelled pump bottle'),
       ] },
-      { kind: 'row', ratio: '3060 / 2765', items: [img('itona/board', 3060, 2765, 'Itona brand board: logo, palette, type, post, pattern, icons and photography')] },
-      { kind: 'scene', name: 'itona-patterns' },
+      { kind: 'row', ratio: '32 / 15', items: [img('itona/world-sign', 1920, 900, 'A dark green road sign reading Aa in a bright green field')] },
+      { kind: 'row', ratio: '8 / 5', items: [
+        img('itona/world-billboard', 1600, 1000, 'A glowing green Itona billboard at night reading We don’t know yet. Here’s how to find out.'),
+        img('itona/world-posters', 1600, 1000, 'Three Itona posters on a concrete wall'),
+      ] },
+      { kind: 'row', cols: '1fr 1fr', ratio: '4 / 5', items: [
+        img('itona/world-tote', 1120, 1400, 'A cream tote bag with the Itona mark, hanging on a green wall'),
+        img('itona/world-notebook', 1120, 1400, 'A dark green notebook with the Itona mark and a bright green strap'),
+      ] },
+      { kind: 'row', ratio: '16 / 9', items: [film('itona/world-tour', 1920, 1080, 'A tour of the Itona brand world')] },
+      { kind: 'row', cols: '1fr 1fr', ratio: '4 / 5', items: [
+        img('itona/photo-serum', 2000, 2963, 'An amber dropper bottle with a blank label on orange'),
+        img('itona/photo-butter', 2000, 2615, 'A black jar with a blank label against turquoise water'),
+      ] },
+      { kind: 'row', cols: '1fr 1fr', ratio: '4 / 3', caption: 'Product photos by Andrew Davies, Point Normal, embrace comfort, NutraSeller Manufacturing, Birgith Roosipuu and pmv chamara, all on Unsplash.', items: [
+        img('itona/photo-soap', 2000, 1466, 'A red and a yellow pump bottle on violet blue'),
+        img('itona/photo-pads', 2000, 2000, 'An open sanitary pad and a wrapped one on pink'),
+      ] },
+      { kind: 'row', cols: '1fr 1fr', ratio: '4 / 5', items: [
+        film('itona/reel-brand', 1080, 1350, 'Itona brand reel'),
+        film('itona/reel-short', 1080, 1350, 'Itona short reel'),
+      ] },
+      { kind: 'row', ratio: '32 / 15', caption: 'Design in progress. The decisions shown are samples.', items: [img('itona/world-night', 1920, 900, 'The green path at night, lit by small round lamps, leading to a pale block on a hill')] },
     ],
   },
 

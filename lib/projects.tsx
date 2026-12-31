@@ -26,6 +26,8 @@ export type ProjectData = {
   challenge: string
   approachLabel: string
   approach: string
+  /** Heading for the execution chapter. Falls back to "The work". */
+  executionLabel?: string
   execution: string
   outcomeText: string
   callout: { eyebrow: string; heading: string; items: string[] }
@@ -313,16 +315,17 @@ export const projects: Record<string, ProjectData> = {
     client: 'ITONA',
     type: 'Brand & Product Design',
     year: '2026',
-    tagline: 'Answers you can check. A brand and product for founders making decisions with AI.',
+    tagline: 'Ask for directions. Itona is a decision AI for first-time founders, with a brand and product designed by Folde Studio.',
     heroStat: '',
     heroStatLabel: '',
     heroStatContext: '',
-    overview: 'Most AI answers sound equally sure, whether they rest on a thousand data points or three. Itona is a decision tool that shows the difference. Ask it a question, tell it what you know, and it shows what the answer stands on, what is missing and how strong the evidence is. Folde Studio is designing the brand and the product together.',
-    challengeLabel: 'Confidence isn’t accuracy',
-    challenge: 'A price, a hire or a launch date can look precise even when the evidence behind it is thin. The interface had to make uncertainty easy to see without making the answer hard to use. It also had to come back later and ask the question most tools skip: did it work?',
-    approachLabel: 'From the question to its source',
-    approach: 'Itona means direction in Yoruba, so the whole brand rises on one diagonal, with the question at the bottom left and its source at the top right. We tried solid bands, thin strokes, vertical bars and a letter i before settling on a mark with a single cut: the moment an answer gets checked. Forest and signal green, square corners and Geist carry that clarity through every surface.',
-    execution: 'In the product, each answer sits directly above the evidence it stands on. Facts the founder added are marked, gaps are labelled as missing, and a strength signal sums it up. When the evidence is thin, Itona suggests a small test before committing. On the agreed day it checks back, and those check-ins build a track record. The work so far covers the mark, guidelines, patterns, motion and a first working version of the product.',
+    overview: 'Making your first product means a hundred questions and no clear place to start. Itona is a decision AI for first-time founders. Tell it what you’re making, and it gives you one next step and says when it’s guessing. Folde Studio is designing the brand and the product together.',
+    challengeLabel: 'Where do I start?',
+    challenge: 'Most AI answers sound equally sure, whether they rest on a lot or a little. A first-time founder can’t always tell the difference, and a wrong price or a first batch that’s too big costs real money.',
+    approachLabel: 'One cut, the moment an answer gets checked',
+    approach: 'Itona means direction in Yoruba, so the brand rises on one diagonal, from the question at the bottom left to its source at the top right. We tried a solid path, thin lines, bars and a letter i before settling on a single cut. The path stays sharp and the frame around it is soft.',
+    executionLabel: 'One question at a time',
+    execution: 'The first version was a full dashboard, and it was too much. Now each screen asks one thing. If you press it, it’s a pill. If you read it, it’s a soft card. The answer shows what it’s based on and what’s missing, then suggests a small test.',
     outcomeText: '',
     callout: { eyebrow: '', heading: '', items: [] },
     metrics: [],
@@ -331,7 +334,7 @@ export const projects: Record<string, ProjectData> = {
     next: 'ovrae',
     bgClass: 'wk5',
     videoCaption: '',
-    heroImage: '/itona-case.png',
+    heroImage: '/projects/itona/share.jpg',
     artifactUrl: 'https://claude.ai/artifact/5HvyFz3mrjPpKcZn4Sjktc',
     heroSvg: <svg />,
     gallerySvgs: [<svg key="one" />, <svg key="two" />, <svg key="three" />],

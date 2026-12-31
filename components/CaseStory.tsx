@@ -1,14 +1,14 @@
 import Image from 'next/image'
 import AutoStrip from '@/components/AutoStrip'
 import FlowVideo from '@/components/FlowVideo'
-import { AyaFlavours, AyaMarks, AyaPhones, CanannBanners, CanannDevices, CanannMarks, ItonaPatterns, ItonaSystem, OvraeMarks } from '@/components/CaseScenes'
+import { AyaFlavours, AyaMarks, AyaPhones, CanannBanners, CanannDevices, CanannMarks, ItonaSystem, OvraeMarks } from '@/components/CaseScenes'
 import type { ProjectData, ProjectMedia } from '@/lib/projects'
 import type { StoryBlock } from '@/lib/stories'
 
 const scenes = {
   'ovrae-marks': OvraeMarks, 'aya-marks': AyaMarks, 'aya-flavours': AyaFlavours, 'aya-phones': AyaPhones,
   'canann-marks': CanannMarks, 'canann-devices': CanannDevices, 'canann-banners': CanannBanners,
-  'itona-system': ItonaSystem, 'itona-patterns': ItonaPatterns,
+  'itona-system': ItonaSystem,
 }
 
 function Media({ item, share }: { item: ProjectMedia; share: number }) {
@@ -35,15 +35,18 @@ export default function CaseStory({ blocks, project }: { blocks: StoryBlock[]; p
   const chapters = {
     challenge: { title: project.challengeLabel, text: project.challenge },
     approach: { title: project.approachLabel, text: project.approach },
-    execution: { title: 'The work', text: project.execution },
+    execution: { title: project.executionLabel ?? 'The work', text: project.execution },
   }
   return blocks.map((block, i) => {
-    if (block.kind === 'essay') return (
-      <section key={i} className="case-essay">
-        <h2>{chapters[block.chapter].title}</h2>
-        <p className="case-essay-text">{chapters[block.chapter].text}</p>
-      </section>
-    )
+    if (block.kind === 'essay') {
+      const { title, text } = block.chapter ? chapters[block.chapter] : block
+      return (
+        <section key={i} className="case-essay">
+          <h2>{title}</h2>
+          <p className="case-essay-text">{text}</p>
+        </section>
+      )
+    }
     if (block.kind === 'statement') return (
       <section key={i} className="story-statement" style={{ background: block.bg, color: block.fg }}>
         <h2><Accented text={block.text} color={block.accent} /></h2>
