@@ -250,6 +250,7 @@ export const stories: Record<string, Story> = {
         img('itona/world-billboard', 1600, 1000, 'A glowing green Itona billboard at night reading We don’t know yet. Here’s how to find out.'),
         img('itona/world-posters', 1600, 1000, 'Three Itona posters on a concrete wall'),
       ] },
+      { kind: 'row', ratio: '8 / 5', items: [img('itona/world-cards', 1600, 1000, 'Itona business cards in cream, forest and striped green on a dark green block')] },
       { kind: 'row', cols: '1fr 1fr', ratio: '4 / 5', items: [
         img('itona/world-tote', 1120, 1400, 'A cream tote bag with the Itona mark, hanging on a green wall'),
         img('itona/world-notebook', 1120, 1400, 'A dark green notebook with the Itona mark and a bright green strap'),
