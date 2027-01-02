@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Spark } from '@/components/Icons'
 
 /**
  * One film does both jobs: it loops silently in the page, and Play opens that same
@@ -63,9 +64,9 @@ export default function Process() {
   return (
     <section id="process">
       <div className="reel-top reveal">
-        <span className="reel-label">Showreel — 2026</span>
+        <div className="why-eyebrow"><span className="why-star"><Spark /></span><span>Showreel — 2026</span></div>
         <h2 className="reel-headline">
-          <span className="reel-line-light">Let&apos;s</span>
+          <span className="reel-line-light">Let&apos;s</span>{' '}
           <span className="reel-line-bold">GET REEL</span>
         </h2>
       </div>

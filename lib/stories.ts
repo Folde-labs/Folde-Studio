@@ -20,7 +20,9 @@ export type StoryBlock =
   | { kind: 'site'; bg: string; url: string; video: ProjectMedia }
   /** A tall film standing in a wide panel of its own backdrop. */
   | { kind: 'film'; title: string; accent: string; body: string; video: ProjectMedia }
-  | { kind: 'reels'; title: string; intro: string; items: ProjectMedia[] }
+  /** Two matching boards: the old brand beside the new one. */
+  | { kind: 'compare'; before: ProjectMedia[]; after: ProjectMedia[]; caption?: string }
+  | { kind: 'reels'; title: string; intro: string; bg?: string; fg?: string; items: ProjectMedia[] }
   | { kind: 'scene'; name: 'ovrae-marks' | 'aya-marks' | 'aya-flavours' | 'aya-phones' | 'canann-marks' | 'canann-devices' | 'canann-banners' | 'itona-system'; caption?: string }
 
 export type Story = {
@@ -56,6 +58,17 @@ export const stories: Record<string, Story> = {
       ] },
       { kind: 'scene', name: 'ovrae-marks' },
       { kind: 'essay', chapter: 'challenge' },
+      { kind: 'compare', caption: 'Before: soft, sage and quiet. After: care, out loud.', before: [
+        img('ovrae/before-boxes', 1500, 1000, 'Before: muted sage and dusty pink boxes among dried grass'),
+        img('ovrae/before-logo', 1400, 1400, 'Before: the wordmark in green on beige'),
+        img('ovrae/before-poster', 1400, 1400, 'Before: a beige post reading Sleep through the night'),
+        img('ovrae/before-mood', 1280, 853, 'Before: a moodboard of sage, terracotta and sand interiors'),
+      ], after: [
+        img('ovrae/after-boxes', 1800, 1200, 'After: pink, burgundy, blue and cream boxes on podiums with figs and pomegranates'),
+        img('ovrae/after-logo', 1400, 1400, 'After: the wordmark in its heart, green and pink'),
+        img('ovrae/after-poster', 1080, 1080, 'After: a woman holding open an orange O-print blazer'),
+        img('ovrae/after-street', 1080, 720, 'After: a burgundy street hoarding reading Soft is the new loud'),
+      ] },
       { kind: 'statement', bg: '#f2a9cf', fg: '#5a1428', accent: '#5a1428', text: 'One line draws a face, a heart *and a drop.*', body: 'Everything grows from a single illustration. The wordmark always sits in the open heart at its centre.' },
       { kind: 'essay', chapter: 'approach' },
       { kind: 'row', ratio: '16 / 9', items: [
@@ -121,6 +134,17 @@ export const stories: Record<string, Story> = {
         { ...img('tirra/home-screen', 1500, 2538, 'The Tirra home screen with balance, assets and recent transactions'), backdrop: '#9aea6f' },
       ] },
       { kind: 'essay', chapter: 'challenge' },
+      { kind: 'compare', caption: 'Before: Azawire. After: Tirra.', before: [
+        img('tirra/before-billboard', 1800, 1125, 'Before: a blue and green Azawire billboard reading Seamless banking'),
+        img('tirra/before-logo', 1000, 1000, 'Before: the Azawire logo in white on blue'),
+        img('tirra/before-post', 1060, 1060, 'Before: an Azawire post reading Seamless payments, boundless possibilities'),
+        img('tirra/before-app', 1800, 1200, 'Before: three Azawire app opening screens in blue and green'),
+      ], after: [
+        img('tirra/after-website', 1800, 1125, 'After: the Tirra website, three friends with a phone against a blue sky'),
+        img('tirra/after-logo', 1400, 1400, 'After: the Tirra logo on a phone against lime green'),
+        img('tirra/after-post', 1400, 1400, 'After: a lime Tirra campaign reading Global payments with stablecoins'),
+        img('tirra/after-app', 1800, 1200, 'After: Tirra screens for sending, converting and confirming a transfer'),
+      ] },
       { kind: 'statement', bg: '#9bec6f', fg: '#04161a', accent: '#04161a', text: 'Clarity over features.', body: 'People who have been burned need proof, not promises. So the live exchange rate comes first, every step confirms itself, and sending money takes 30% fewer steps.' },
       { kind: 'row', ratio: '2 / 1', items: [img('tirra/chat', 3184, 1600, 'Tirra website section reading Send $50 to your sister in Lagos, with a phone showing the money has landed')] },
       { kind: 'row', ratio: '4 / 5', caption: 'No internet? Still works. One account across the app, WhatsApp and USSD.', items: [
@@ -130,6 +154,12 @@ export const stories: Record<string, Story> = {
       ] },
       { kind: 'row', ratio: '3483 / 2253', items: [img('tirra/product-board', 2200, 1423, 'Tirra screens for entering an amount, converting naira to dollars and confirming a transfer')] },
       { kind: 'essay', chapter: 'approach' },
+      { kind: 'reels', title: 'Tirra, in motion.', intro: 'The logo, the brand system and the product, moving as one.', bg: '#04262f', fg: '#f3f8ec', items: [
+        film('tirra/reel-logo', 1080, 1920, 'The Tirra logo drawn point by point, then standing over mountains', 'The logo'),
+        film('tirra/reel-system', 1080, 1920, 'The Tirra brand system: currency pattern, app screens, poster and logo', 'The brand system'),
+        film('tirra/reel-send', 1080, 1920, 'Sending money on Tirra, from choosing a person to the receipt', 'Sending money'),
+        film('tirra/reel-card', 1080, 1920, 'The Tirra card, from delivery to tapping to pay', 'The card'),
+      ] },
       { kind: 'row', ratio: '16 / 9', items: [film('tirra/how-it-works', 2560, 1440, 'How Tirra works in four steps: create an account, verify your identity, fund your wallet, then send, spend or cash out')] },
       { kind: 'row', ratio: '1600 / 904', items: [{ src: '/tirra-app-dark-1.jpg', width: 1600, height: 904, alt: 'Two phones showing Tirra onboarding on black perforated steel' }] },
       { kind: 'strip', ratio: '4 / 5', label: 'What the Tirra card does', items: [

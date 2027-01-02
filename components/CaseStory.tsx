@@ -55,11 +55,24 @@ export default function CaseStory({ blocks, project }: { blocks: StoryBlock[]; p
     )
     if (block.kind === 'site') return <BrowserFrame key={i} {...block} />
     if (block.kind === 'reels') return (
-      <section className="case-reels" key={i} aria-label={block.title}>
+      <section className="case-reels" key={i} aria-label={block.title} style={{ background: block.bg, color: block.fg }}>
         <div className="case-reels-head"><h2>{block.title}</h2><p>{block.intro}</p></div>
         <AutoStrip label={block.title} className="case-reels-strip">
           {block.items.map((item) => <figure key={item.src}><Media item={item} share={4} /><figcaption>{item.caption}</figcaption></figure>)}
         </AutoStrip>
+      </section>
+    )
+    if (block.kind === 'compare') return (
+      <section key={i} className="story-block">
+        <div className="story-compare">
+          {([['Before', block.before], ['After', block.after]] as const).map(([label, items]) => (
+            <div key={label} className="story-compare-side" role="group" aria-label={label}>
+              <span className="story-compare-label" aria-hidden="true">{label}</span>
+              {items.map((item) => <figure key={item.src} style={{ aspectRatio: `${item.width} / ${item.height}` }}><Media item={item} share={2} /></figure>)}
+            </div>
+          ))}
+        </div>
+        {block.caption && <p className="story-caption">{block.caption}</p>}
       </section>
     )
     if (block.kind === 'strip') return (
